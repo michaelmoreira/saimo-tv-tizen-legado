@@ -1,0 +1,12 @@
+# Saídas da montagem. Contêm o código do Saimo TV: não vão para o repositório.
+build/
+*.wgt
+
+# Certificados e chaves de assinatura
+*.p12
+*.pfx
+
+# Endereço da sessão de depuração (ferramentas/depuracao)
+ferramentas/depuracao/ws.txt
+
+node_modules/

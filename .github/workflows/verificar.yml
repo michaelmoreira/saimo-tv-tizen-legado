@@ -1,0 +1,36 @@
+name: verificar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: testes (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  montagem:
+    name: montagem do Saimo TV 3.6.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Baixa o pacote oficial e aplica as correções (tem de dar o resultado testado na TV)
+        run: node scripts/construir.mjs --verificar
+      - name: O resultado é JavaScript ES5 (o que o Chromium 47 entende)
+        run: npx --yes acorn@8 --ecma5 --silent build/app/saimo-tv.js build/app/polyfills.js
