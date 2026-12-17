@@ -2,6 +2,8 @@
 
 [![verificar](https://github.com/michaelmoreira/saimo-tv-tizen-legado/actions/workflows/verificar.yml/badge.svg)](https://github.com/michaelmoreira/saimo-tv-tizen-legado/actions/workflows/verificar.yml)
 
+**Português** · [English](README.en.md)
+
 Faz o [Saimo TV](https://github.com/SaimoTV) 3.6.1 funcionar em TVs Samsung de 2017 (Tizen 3.0),
 que o pacote oficial não suporta.
 
@@ -16,9 +18,13 @@ O Saimo TV para Samsung exige o Tizen 5.5, ou seja, TVs de 2020 em diante. Numa 
 1. **A TV recusa a instalação**, porque o pacote pede uma versão do Tizen mais nova.
 2. **O app não funciona** mesmo que seja instalado: o navegador da TV é um Chromium 47 (de 2015)
    e não tem recursos que o app usa, como variáveis CSS, `gap` no flexbox, `KeyboardEvent.key`
-   e `IntersectionObserver`.
+   e `forEach` em listas do DOM.
 3. **A navegação com o controle remoto falha** em vários menus: o foco some depois de mudar um
-   ajuste, e o VOLTAR em algumas janelas leva para o Início.
+   ajuste, e o VOLTAR em algumas janelas leva para o Início. Estes defeitos também existem no
+   app oficial, em qualquer TV, e foram reportados ao Saimo TV
+   ([#9](https://github.com/SaimoTV/Saimo-Site/issues/9),
+   [#10](https://github.com/SaimoTV/Saimo-Site/issues/10) e
+   [#11](https://github.com/SaimoTV/Saimo-Site/issues/11)).
 4. **A TV só toca um vídeo de cada vez**, então a "Multi tela" não tem como funcionar.
 
 ## O que este projeto faz
@@ -102,7 +108,7 @@ src/polyfills.js         camada de compatibilidade (ES5, carregada antes do app)
 patches/                 correções do saimo-tv.js, uma lista por versão do Saimo TV
 ferramentas/depuracao/   inspeção do app na TV pelo Chrome DevTools Protocol
 test/                    testes (não usam o código do Saimo TV)
-docs/                    documentação
+docs/                    documentação (em inglês: docs/en)
 ```
 
 ## Desenvolvimento
@@ -132,14 +138,3 @@ resultado. Veja [como contribuir](CONTRIBUTING.md).
 ## Licença
 
 [MIT](LICENSE). O Saimo TV tem a licença dele ([TERCEIROS.md](TERCEIROS.md)).
-
----
-
-### In English
-
-Makes the Saimo TV 3.6.1 app run on 2017 Samsung TVs (Tizen 3.0, Chromium 47), which the
-official package does not support. The build script downloads the official package and patches
-it locally: it lowers the required Tizen version, adds a compatibility layer (JavaScript APIs,
-CSS custom properties and flexbox `gap` emulation, `-webkit-` prefixes) and applies 12 fixes to
-remote-control navigation, the BACK key and Multi-view. No Saimo TV code or binaries are
-redistributed. Tested on a Samsung UE55MU6105. Documentation is in Brazilian Portuguese.

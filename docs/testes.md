@@ -1,5 +1,7 @@
 # Testes
 
+**Português** · [English](en/testing.md)
+
 ## Na TV
 
 **Aparelho:** Samsung UE55MU6105 (2017), Tizen 3.0, motor Chromium 47.
@@ -48,7 +50,9 @@ Os ajustes mudados durante os testes foram repostos.
 - **Sinopse inteira** e **aviso de versão nova**: não deu para abrir a ficha de um filme (o
   catálogo configurado estava vazio) nem o aviso (a 3.6.1 era a versão mais recente). As
   correções `sinopse-camada`, `nav-ignorar-com-sinopse` e parte da `voltar-janelas-proprias`
-  vêm da análise do código ([patches.md](patches.md)).
+  vêm da análise do código ([patches.md](patches.md)). Depois, os defeitos da sinopse foram
+  reproduzidos num navegador com o código-fonte do Saimo TV
+  ([patches.md](patches.md#sinopse-inteira)); as correções em si continuam sem teste.
 - **Reprodução de filmes e séries** (On Demand), pelo mesmo motivo.
 - **Outros modelos** e outros anos de TV.
 - **Uso prolongado** (memória, horas seguidas).
@@ -81,6 +85,7 @@ Use-a ao portar as correções para outra versão ou ao relatar outra TV:
    abre o guia; segurar OK abre as opções.
 4. Ajustes: mudar um ajuste e continuar navegando (o foco não some); Acessibilidade e caixa do
    PIN fecham com VOLTAR sem mudar de tela.
-5. Ficha de um filme: abrir a sinopse inteira; setas rolam o texto; VOLTAR fecha só a sinopse.
+5. Ficha de um filme: abrir a sinopse inteira; ela cobre a tela; as setas rolam o texto sem
+   mexer na ficha; OK e VOLTAR fecham só a sinopse.
 6. Minhas listas: dá para chegar a todos os campos e digitar.
 7. `node ferramentas/depuracao/auditar.mjs` não mostra exceções do app.

@@ -1,5 +1,7 @@
 # Depuração na TV
 
+**Português** · [English](en/debugging.md)
+
 O app roda no navegador da TV, que aceita o **Chrome DevTools Protocol** (CDP) pela rede quando
 o app é aberto em modo de depuração. As ferramentas em
 [`ferramentas/depuracao`](../ferramentas/depuracao) usam esse protocolo para avaliar
@@ -65,7 +67,7 @@ fim, lista as exceções e as falhas de rede. Passos:
 | `JS:<expressão>` | avalia JavaScript |
 
 Se um passo tiver vírgulas, separe os passos com `~~`. A pausa depois de cada tecla é 800 ms
-(variável `ESPERA`).
+(mude com a variável de ambiente `ESPERA`).
 
 ### `auditar.mjs`: todas as abas de uma vez
 

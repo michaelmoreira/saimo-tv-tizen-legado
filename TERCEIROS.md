@@ -1,5 +1,7 @@
 # Avisos de terceiros
 
+**Português** · [English](THIRD-PARTY.md)
+
 ## Saimo TV
 
 Este projeto modifica, no computador de quem o usa, o app Saimo TV para Samsung: o pacote

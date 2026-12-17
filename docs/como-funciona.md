@@ -1,5 +1,7 @@
 # Como funciona
 
+**Português** · [English](en/how-it-works.md)
+
 ## Por que o app oficial não roda numa TV de 2017
 
 O Saimo TV para Samsung é um app web empacotado (`.wgt`): HTML, CSS e um `saimo-tv.js` com todo
@@ -19,16 +21,18 @@ Chromium 47 é de 2015 e não tem vários recursos que o Saimo TV 3.6.1 usa:
 | Recurso | Disponível a partir do | No Saimo TV 3.6.1, sem ele |
 |---|---|---|
 | Variáveis CSS (`var(--cor)`) | Chrome 49 | as declarações com `var()` são ignoradas: cores, tamanhos e temas não se aplicam |
-| `gap` no flexbox | Chrome 84 | ignorado: os itens ficam colados uns nos outros |
+| `gap` no flexbox | Chrome 84 | ignorado: os itens ficam colados uns nos outros onde o app não põe margens no lugar (veja abaixo) |
 | `inset` | Chrome 87 | ignorado: uma camada `position: fixed; inset: 0` não cobre a tela |
 | `KeyboardEvent.key` | Chrome 51 | `e.key` é `undefined`, e o código que o lê não reconhece a tecla |
 | `forEach` e `[...lista]` em listas do DOM (`NodeList`) | Chrome 51 | erro (`TypeError`): o método não existe e a lista não é iterável |
 | `Object.getOwnPropertyDescriptors` | Chrome 54 | erro (`TypeError`) ao copiar objetos com `{...objeto}` |
 | `play()` devolvendo uma Promise | Chrome 50 | `video.play().catch(...)` dá erro, porque `play()` devolve `undefined` |
 
-O próprio app já traz alguns complementos para TVs antigas (`isConnected`, `Object.entries`,
-`padStart`, `Promise.finally` e outros, em `tv-native/src/core/polyfills.ts` no código do
-Saimo TV), mas não estes.
+O próprio app já traz alguns complementos para TVs antigas, em
+`tv-native/src/core/polyfills.ts` no código do Saimo TV: `isConnected`, `Object.entries`,
+`padStart`, `Promise.finally` e outros. Também põe margens no lugar do `gap` em boa parte dos
+componentes (`sem-gap.css`), mas não no `gap` definido por JavaScript nem no atributo `style`.
+Os outros itens da tabela não têm complemento no app.
 
 A camada de compatibilidade também traz recursos que a 3.6.1 não usa, ou usa só quando
 existem (`ResizeObserver`, `URLSearchParams`, `crypto.randomUUID`, `IntersectionObserver` e
@@ -127,7 +131,8 @@ versão processada:
   `margin-right`/`margin-bottom` com `flex-wrap`. A direção vem da própria regra ou de outras
   regras do mesmo seletor. As regras geradas entram **antes** da CSS original (margens próprias
   dos itens continuam valendo), e as margens `auto` são repetidas **depois**, para não estragar
-  alinhamentos.
+  alinhamentos. Onde o `sem-gap.css` do próprio app também age, a regra dele prevalece, por ser
+  mais específica.
 - **`gap` definido por JavaScript.** `el.style.gap = '8px'`, `style.cssText = '...gap:8px'` e o
   atributo `style` viram classes geradas (`cgap-…`) com as mesmas regras de margem.
 - **`inset`** vira `top`/`right`/`bottom`/`left`, tanto na CSS como em `style.cssText`.

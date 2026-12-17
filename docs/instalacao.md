@@ -1,5 +1,7 @@
 # Instalação passo a passo
 
+**Português** · [English](en/installation.md)
+
 Este guia é para **Windows 10 ou 11**: foi onde tudo foi testado. A montagem
 (`construir.mjs`) também roda em Linux e macOS; para instalar a partir deles, veja
 [Linux e macOS](#linux-e-macos).

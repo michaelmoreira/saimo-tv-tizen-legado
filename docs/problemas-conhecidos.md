@@ -1,5 +1,7 @@
 # Problemas conhecidos e perguntas frequentes
 
+**Português** · [English](en/known-issues.md)
+
 ## Instalação
 
 ### A TV recusa a instalação
@@ -70,9 +72,9 @@ Provavelmente é o **Brilho** do app em 0 %. Aperte qualquer tecla para voltar a
 ### Apareceu um aviso de versão nova
 
 O aviso vem do Saimo TV. A versão oficial não instala nesta TV, e as correções deste projeto
-dependem do código exato de cada versão. Feche o aviso com VOLTAR e acompanhe este repositório:
-quando houver correções para a versão nova, é só atualizar
-([Atualizar](instalacao.md#atualizar)).
+dependem do código exato de cada versão. No aviso, escolha **Não avisar desta versão**: ele só
+volta quando sair outra versão. Acompanhe este repositório: quando houver correções para a
+versão nova, é só atualizar ([Atualizar](instalacao.md#atualizar)).
 
 ### Alguns logotipos de canais ou capas não aparecem
 
@@ -82,7 +84,8 @@ responde, a imagem não aparece. Não é um problema do app nem da TV.
 ### O controle parou de responder num menu
 
 Isto era um defeito do app que as correções resolvem (o foco se perdia quando a tela era
-redesenhada). Se ainda acontecer:
+redesenhada). O defeito também existe no app oficial e foi reportado ao Saimo TV
+([#9](https://github.com/SaimoTV/Saimo-Site/issues/9)). Se ainda acontecer:
 
 1. aperte VOLTAR e entre de novo no menu;
 2. se puder, registre o que aconteceu com as [ferramentas de depuração](depuracao.md) e
