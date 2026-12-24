@@ -45,9 +45,21 @@ O perfil indicado em `-Perfil` (padrão `SaimoProfile`) não existe. Veja os per
 `tizen package` gera um pacote sem assinatura, só com um aviso; o `instalar.ps1` detecta isso e
 para.
 
+### "O Saimo TV já não publica o pacote 3.6.1"
+
+Em 24 de dezembro de 2026 a página de lançamentos do Saimo TV só tinha a 3.12.0 para Samsung: os
+pacotes antigos foram retirados. As correções deste projeto encaixam no código exato da 3.6.1, por
+isso ainda não servem na 3.12.0.
+
+- Se você já tem o `SaimoTV-Samsung.wgt` 3.6.1 (por exemplo em `build/cache`, de uma montagem
+  anterior), guarde-o e use `node scripts/construir.mjs --wgt <arquivo>`. O script confere o hash.
+- Se não tem, este projeto não pode fornecê-lo: não redistribui o app
+  ([porquê](#por-que-o-pacote-pronto-não-está-para-download)). O caminho é
+  [portar as correções](patches.md#portar-para-uma-versão-nova) para a versão atual.
+
 ### "Não há correções preparadas para o Saimo TV x.y.z"
 
-Só a versão 3.6.1 tem correções prontas. O `construir.mjs` baixa a 3.6.1 por padrão; esse erro
+Só a versão 3.6.1 tem correções prontas, e é a que o `construir.mjs` procura por padrão; esse erro
 aparece quando se usa `--versao` ou `--wgt` com outra versão. Veja
 [Portar para uma versão nova](patches.md#portar-para-uma-versão-nova).
 

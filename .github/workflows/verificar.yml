@@ -30,7 +30,21 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # O Saimo TV retirou a 3.6.1 em dezembro de 2026. Só o 404 salta a montagem: outro erro falha.
+      - name: O pacote 3.6.1 ainda está publicado?
+        id: pacote
+        run: |
+          url=https://github.com/SaimoTV/saimo-downloads/releases/download/v3.6.1/SaimoTV-Samsung.wgt
+          codigo=$(curl -sIL --retry 3 -o /dev/null -w '%{http_code}' "$url")
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          if [ "$codigo" = 404 ]; then
+            echo "::warning::Montagem NÃO verificada: o Saimo TV já não publica o pacote 3.6.1 (HTTP 404)."
+          fi
+      - name: A camada de compatibilidade é JavaScript ES5
+        run: npx --yes acorn@8 --ecma5 --silent src/polyfills.js
       - name: Baixa o pacote oficial e aplica as correções (tem de dar o resultado testado na TV)
+        if: steps.pacote.outputs.codigo != '404'
         run: node scripts/construir.mjs --verificar
       - name: O resultado é JavaScript ES5 (o que o Chromium 47 entende)
+        if: steps.pacote.outputs.codigo != '404'
         run: npx --yes acorn@8 --ecma5 --silent build/app/saimo-tv.js build/app/polyfills.js

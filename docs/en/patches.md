@@ -56,8 +56,8 @@ source, unchanged. These cases were reported to Saimo TV on December 17, 2026: #
 
 The Saimo TV source repository (`SaimoTV/Saimo-Site`) was no longer public by December 24, 2026,
 and neither are issues #9, #10 and #11 mentioned on this page. The paths under "original code" refer
-to that repository. The official package is still available at
-[saimo-downloads](https://github.com/SaimoTV/saimo-downloads/releases).
+to that repository. [saimo-downloads](https://github.com/SaimoTV/saimo-downloads/releases) only has
+the package of the current version (3.12.0) left; 3.6.1 was removed.
 
 ## Navigation: lost focus
 

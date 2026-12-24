@@ -102,6 +102,10 @@ cd saimo-tv-tizen-legado
 node scripts/construir.mjs
 ```
 
+> **Note:** on 24 December 2026 Saimo TV no longer published 3.6.1, and the download fails with
+> error 404. Use a 3.6.1 `.wgt` you already have, with `--wgt` (below).
+> [Details](known-issues.md#o-saimo-tv-já-não-publica-o-pacote-361-saimo-tv-no-longer-publishes-package-361).
+
 The script downloads `SaimoTV-Samsung.wgt` 3.6.1 from
 [Saimo TV's official GitHub](https://github.com/SaimoTV/saimo-downloads/releases), checks its
 hash and builds the patched app in `build\app`. The expected output:
@@ -111,13 +115,13 @@ hash and builds the patched app in `build\app`. The expected output:
   [ok] config.xml: required_version 5.5 -> 3.0
   [ok] index.html: polyfills.js carregado antes do saimo-tv.js
   [ok] polyfills.js copiado (camada de compatibilidade)
-  [ok] saimo-tv.js: 12 de 12 correções aplicadas
-  [ok] saimo-tv.js idêntico ao testado na TV (sha256 d7031b266293…)
+  [ok] saimo-tv.js: 34 de 34 correções aplicadas
+  [ok] saimo-tv.js idêntico ao testado na TV (sha256 4fba74c1dac1…)
 ```
 
 In order, the lines say that the package is identical to the official 3.6.1 that was tested, the
 minimum Tizen version went from 5.5 to 3.0, `polyfills.js` is loaded before `saimo-tv.js` and was
-copied, all 12 fixes were applied, and the final `saimo-tv.js` is identical to the one tested on
+copied, all 34 fixes were applied, and the final `saimo-tv.js` is identical to the one tested on
 the TV.
 
 If you already have the `.wgt`, use `node scripts/construir.mjs --wgt path\SaimoTV-Samsung.wgt`.

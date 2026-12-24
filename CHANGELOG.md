@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.1.1 (2026-12-24)
+
+As correções do app são as mesmas da 1.1.0.
+
+- O Saimo TV retirou do GitHub o pacote 3.6.1: o `construir.mjs` explica o erro, e a documentação diz
+  o que fazer.
+- A CI avisa e salta a montagem enquanto o pacote 3.6.1 não estiver publicado; os testes continuam.
+- Corrigido o resultado esperado da montagem no passo a passo (34 correções).
+
 ## 1.1.0 (2026-12-24)
 
 22 correções novas (34 no total), depois de uma revisão completa do app. A lista, com o que foi

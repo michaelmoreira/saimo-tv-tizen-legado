@@ -9,7 +9,8 @@
  *   4. saimo-tv.js: as correções de patches/saimo-tv-<versão>.mjs.
  *
  * Uso:
- *   node scripts/construir.mjs                   baixa o .wgt oficial (versão 3.6.1) do GitHub do Saimo TV
+ *   node scripts/construir.mjs                   baixa o .wgt oficial (versão 3.6.1) do GitHub do Saimo TV,
+ *                                                se ele ainda estiver publicado lá
  *   node scripts/construir.mjs --wgt arquivo.wgt usa um .wgt que você já tem
  *
  * Opções:
@@ -77,6 +78,13 @@ async function obterWgt(o) {
   const url = URL_WGT(versao);
   console.log(`Baixando ${url}`);
   const r = await fetch(url);
+  if (r.status === 404) {
+    throw new Error(
+      `O Saimo TV já não publica o pacote ${versao} (HTTP 404).\n` +
+      'Se você guardou o SaimoTV-Samsung.wgt dessa versão, use --wgt <arquivo>.\n' +
+      'Veja docs/problemas-conhecidos.md.'
+    );
+  }
   if (!r.ok) throw new Error(`Não foi possível baixar o .wgt (HTTP ${r.status}). Baixe-o à mão e use --wgt.`);
   const buf = Buffer.from(await r.arrayBuffer());
   fs.mkdirSync(path.dirname(cache), { recursive: true });

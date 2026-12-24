@@ -11,6 +11,10 @@ que o pacote oficial não suporta.
 > oficial é baixado da fonte oficial e corrigido no seu computador. Também não inclui listas,
 > canais ou endereços de conteúdo. Veja o [aviso legal](#aviso-legal).
 
+> **Situação em 24 de dezembro de 2026:** o Saimo TV retirou do GitHub os pacotes antigos, incluindo
+> o 3.6.1, o único com correções prontas. Para montar o app você precisa de já ter o
+> `SaimoTV-Samsung.wgt` 3.6.1 ([detalhes](docs/problemas-conhecidos.md#o-saimo-tv-já-não-publica-o-pacote-361)).
+
 ## O problema
 
 O Saimo TV para Samsung exige o Tizen 5.5, ou seja, TVs de 2020 em diante. Numa TV de 2017:
@@ -117,8 +121,8 @@ node scripts/construir.mjs --verificar    # monta e confere que o resultado é o
 npm run verificar-es5                     # confere que o resultado é JavaScript ES5
 ```
 
-A CI roda os testes no Node 18 e 24, monta a 3.6.1 a partir do GitHub oficial e confere o
-resultado. Veja [como contribuir](CONTRIBUTING.md).
+A CI roda os testes no Node 18 e 24. Também monta a 3.6.1 e confere o resultado, mas só quando o
+pacote está publicado no GitHub oficial; hoje não está, e a CI avisa que saltou essa parte. Veja [como contribuir](CONTRIBUTING.md).
 
 ## Aviso legal
 

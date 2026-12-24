@@ -44,9 +44,20 @@ The profile given in `-Perfil` (default `SaimoProfile`) doesn't exist. List the 
 profile, `tizen package` produces an unsigned package with only a warning; `instalar.ps1` detects
 this and stops.
 
+### "O Saimo TV já não publica o pacote 3.6.1" (Saimo TV no longer publishes package 3.6.1)
+
+On 24 December 2026 Saimo TV's releases page only had 3.12.0 for Samsung: the old packages were
+removed. This project's fixes match the exact code of 3.6.1, so they don't work on 3.12.0 yet.
+
+- If you already have `SaimoTV-Samsung.wgt` 3.6.1 (for example in `build/cache`, from an earlier
+  build), keep it and use `node scripts/construir.mjs --wgt <file>`. The script checks its hash.
+- If you don't, this project can't provide it: it doesn't redistribute the app
+  ([why](#why-isnt-the-ready-made-package-available-for-download)). The way forward is
+  [porting the fixes](patches.md#porting-to-a-new-version) to the current version.
+
 ### "Não há correções preparadas para o Saimo TV x.y.z" (no fixes prepared for Saimo TV x.y.z)
 
-Only version 3.6.1 has ready-made fixes. `construir.mjs` downloads 3.6.1 by default; this error
+Only version 3.6.1 has ready-made fixes, and it is the one `construir.mjs` looks for by default; this error
 shows up when you use `--versao` or `--wgt` with another version. See
 [Porting to a new version](patches.md#porting-to-a-new-version).
 

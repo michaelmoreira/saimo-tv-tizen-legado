@@ -12,6 +12,11 @@ the official package doesn't support.
 > doesn't include playlists, channels or content URLs either. See the
 > [legal notice](#legal-notice).
 
+> **Status on 24 December 2026:** Saimo TV removed the old packages from GitHub, including 3.6.1,
+> the only one with ready-made fixes. To build the app you need to already have
+> `SaimoTV-Samsung.wgt` 3.6.1
+> ([details](docs/en/known-issues.md#o-saimo-tv-já-não-publica-o-pacote-361-saimo-tv-no-longer-publishes-package-361)).
+
 ## The problem
 
 Saimo TV for Samsung requires Tizen 5.5, which means TVs from 2020 onwards. On a 2017 TV:
@@ -123,8 +128,9 @@ node scripts/construir.mjs --verificar    # builds and checks that the result is
 npm run verificar-es5                     # checks that the result is ES5 JavaScript
 ```
 
-CI runs the tests on Node 18 and 24, builds 3.6.1 from the official GitHub releases and checks
-the result. See [how to contribute](CONTRIBUTING.md#english).
+CI runs the tests on Node 18 and 24. It also builds 3.6.1 and checks the result, but only while
+the package is published on the official GitHub; today it isn't, and CI warns that it skipped that
+part. See [how to contribute](CONTRIBUTING.md#english).
 
 ## Legal notice
 

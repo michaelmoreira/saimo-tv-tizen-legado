@@ -56,8 +56,9 @@ em 17 de dezembro de 2026: #9 (foco), #10 (VOLTAR) e #11 (sinopse).
 
 O repositório do código-fonte do Saimo TV (`SaimoTV/Saimo-Site`) deixou de ser público até 24 de
 dezembro de 2026, e com ele as issues #9, #10 e #11 citadas nesta página. Os caminhos em "código
-original" referem-se a esse repositório. O pacote oficial continua disponível em
-[saimo-downloads](https://github.com/SaimoTV/saimo-downloads/releases).
+original" referem-se a esse repositório. Em
+[saimo-downloads](https://github.com/SaimoTV/saimo-downloads/releases) só resta o pacote da versão
+atual (3.12.0); a 3.6.1 foi retirada.
 
 ## Navegação: o foco que se perdia
 
