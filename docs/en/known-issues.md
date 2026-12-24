@@ -79,6 +79,10 @@ servers that reject requests with parameters ([patches.md](patches.md#on-demand-
 It may happen if the TV's Home button is pressed during a channel or a movie (seen only in the code,
 not on the TV yet). Change the channel or open the title again.
 
+### "Áudio Inteligente" (smart audio) and "Modo Zero Delay" do nothing
+
+That's how the official 3.6.1 app works: both settings are saved, but no part of the player reads them.
+
 ### Multi tela doesn't show up
 
 It was hidden on purpose: this TV can only play one video at a time, and Multi tela needs two.

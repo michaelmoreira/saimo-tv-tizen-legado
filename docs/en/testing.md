@@ -10,19 +10,39 @@
 | File | sha256 |
 |---|---|
 | official `SaimoTV-Samsung.wgt` | `1796a5c96857207de4003ca8a986f65d4ea86287d1a3f05db03fc3014b5b11db` |
-| patched `saimo-tv.js` | `4fba74c1dac1eaed06b564e59d3be8c3fee5162cab0f36e8acd30074c2bbd942` |
+| patched `saimo-tv.js` | `7fe7d6ac4105909f870461f3d235198256cc7fc808804c15dacfcac98e6ef339` |
 | `polyfills.js` | `dcc86187b3a3d6cb25c0b4dae7dc2b67a6d728392b935bbdb7aa3b52813302f3` |
 
-**Dates:** December 16 (version 1.0) and December 24, 2026 (version 1.1.0).
+**Dates:** December 16 (version 1.0) and December 24, 2026 (versions 1.1.0 and 1.2.0).
 
 **Method:** the app running on the TV in debug mode. The remote keys were sent over the network
 and the result was checked on the page itself (focused element, topmost window, computed styles),
 with pause on exceptions turned on. The tools are described in [debugging.md](debugging.md).
 
+### Results for version 1.2.0
+
+Date: December 24, 2026, on the same TV. The tested version is the one in the hash table above.
+
+| Area | What was done | Result |
+|---|---|---|
+| Installation | `instalar.ps1` over 1.1 | installs; settings and playlists kept; no errors or exceptions |
+| Ao vivo (live) | open a channel from the home screen, change channel with DOWN, press OK | shows the info bar and stays on the same channel |
+| Ao vivo | hold OK, Favoritar (favorite), then a normal OK | the favorite doesn't change again |
+| Ao vivo | open on "Último Canal" (last channel), with no saved channels | the last channel plays |
+| Guide | green button during a channel | opens on the channel being watched |
+| Rádios (radio) | OK on the third station, BACK | it plays; the focus returns to the third |
+| Perfis (profiles) | OK twice on "Ao abrir" (on opening) | the focus stays on the option |
+| Series | BACK on the next-episode box | it closes and doesn't open again |
+| Series | leave at the end of episode 1 | the detail page says "Continuar (T1E2)" (continue) |
+| Series | let an episode reach the end | returns to the detail page, which offers the next one; both are marked as watched |
+| Failures | movie and channel addresses that don't exist | On Demand and Ao vivo say what to check |
+
 ### Results for version 1.1.0
 
+Not all of these tests were repeated on 1.2.0.
+
 Date: December 24, 2026, on the same TV and with the same method, with a movie catalog configured. The
-tested version is the one in the hash table above.
+tested `saimo-tv.js` had sha256 `4fba74c1dac1…`.
 
 | Area | What was done | Result |
 |---|---|---|
@@ -72,9 +92,9 @@ The settings changed during the tests were put back.
 ### What was not tested
 
 - **New-version notice**: the BACK fix comes from code analysis.
-- **The fixes marked "no" or "computer only"** in [patches.md](patches.md): the end of a movie, watched
-  episodes, the Kids profile and filters with the catalog down, among others.
-- **Whole movies and episodes**: only the first seconds were played.
+- **The fixes marked "no" or "computer only"** in [patches.md](patches.md): the Kids profile,
+  the account form and a channel that drops midway, among others.
+- **Whole movies and episodes**: only the first and last seconds were played.
 - **Leaving the app with the Home button and coming back** during playback.
 - **Other models** and other TV years.
 - **Long use** (memory, hours in a row).
@@ -87,9 +107,10 @@ Tested on December 17 and 24, 2026, without touching the TV:
 |---|---|---|
 | Build | `node scripts/construir.mjs` from the `.wgt` downloaded from the official GitHub | `build/app` identical, file by file, to the app tested on the TV |
 | ES5 | `npm run verificar-es5` | `saimo-tv.js` and `polyfills.js` are valid ES5 |
-| Untested version | `--versao 3.6.0 --forcar` | 26 of 34 fixes applied; the others skipped, with the reason |
-| Automated tests | `npm test` | 22 tests: ZIP reader, transformations, patch rules, end-to-end build with a fake package, unsafe paths |
+| Untested version | `--versao 3.6.0 --forcar` | 42 of 54 fixes applied; the others skipped, with the reason |
+| Automated tests | `npm test` | 23 tests: ZIP reader, transformations, patch rules, end-to-end build with a fake package, unsafe paths |
 | Installer | `instalar.ps1 -SoEmpacotar` | creates the signed `.wgt`, with the same contents as the one installed on the TV; rejects a profile that doesn't exist |
+| Simulation | the patched app in Edge, with made-up keys, lists and player | the 1.2.0 cases marked "computer only" work, with no exceptions |
 | Debugging | `avaliar.mjs`, `explorar.mjs` and `auditar.mjs` against a local Chromium (headless Edge) and a test page | keys, focus, long key press, exceptions and masked URLs work |
 
 `instalar.ps1` and `depurar.mjs` were used against the TV in the 1.1.0 tests.

@@ -1,5 +1,20 @@
 # Histórico de versões
 
+## 1.2.0 (2026-12-24)
+
+20 correções novas (54 no total). A lista, com o que foi testado na TV, está em
+[docs/patches.md](docs/patches.md).
+
+- **Ao vivo:** o OK em tela cheia já não salta para outro canal nem mexe nos favoritos; um canal que
+  falhou pode ser escolhido de novo; se a transmissão cair, o app reconecta; "Último Canal" toca ao
+  abrir; as listas próprias aparecem mesmo com o servidor principal fora do ar.
+- **Séries:** Cancelar, VOLTAR e o ajuste "Não" impedem o próximo episódio de começar; parar no fim de
+  um episódio guarda o seguinte em "Continuar assistindo".
+- **Rádios, Guia, Perfis e Minhas listas:** o foco fica onde se espera.
+- **Avisos:** mensagens quando não há canais ou rádios; o aviso de versão nova não interrompe um canal e
+  já não manda instalar o pacote oficial.
+- **`construir.mjs`:** recusa uma correção que pareceria já aplicada sem o estar.
+
 ## 1.1.1 (2026-12-24)
 
 As correções do app são as mesmas da 1.1.0.

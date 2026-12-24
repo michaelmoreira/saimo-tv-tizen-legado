@@ -115,13 +115,13 @@ hash and builds the patched app in `build\app`. The expected output:
   [ok] config.xml: required_version 5.5 -> 3.0
   [ok] index.html: polyfills.js carregado antes do saimo-tv.js
   [ok] polyfills.js copiado (camada de compatibilidade)
-  [ok] saimo-tv.js: 34 de 34 correções aplicadas
-  [ok] saimo-tv.js idêntico ao testado na TV (sha256 4fba74c1dac1…)
+  [ok] saimo-tv.js: 54 de 54 correções aplicadas
+  [ok] saimo-tv.js idêntico ao testado na TV (sha256 7fe7d6ac4105…)
 ```
 
 In order, the lines say that the package is identical to the official 3.6.1 that was tested, the
 minimum Tizen version went from 5.5 to 3.0, `polyfills.js` is loaded before `saimo-tv.js` and was
-copied, all 34 fixes were applied, and the final `saimo-tv.js` is identical to the one tested on
+copied, all 54 fixes were applied, and the final `saimo-tv.js` is identical to the one tested on
 the TV.
 
 If you already have the `.wgt`, use `node scripts/construir.mjs --wgt path\SaimoTV-Samsung.wgt`.

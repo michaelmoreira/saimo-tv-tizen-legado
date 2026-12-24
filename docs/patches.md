@@ -20,7 +20,7 @@ aplicadas pelo `construir.mjs`.
 | `voltar-caixa-codigo` | VOLTAR na caixa de código ou senha ia para o Início | sim | sim (#10) |
 | `multi-tela-um-decodificador` | Multi tela escondida onde não pode funcionar | sim | não (só Tizen 2 e 3) |
 | `catalogo-404-com-parametro` | alguns servidores recusam (404) os pedidos com `?t=…`: o catálogo vinha vazio; e um servidor mudo deixava a tela à espera | sim | sim |
-| `ondemand-mensagem-falha` | On Demand dizia "Nenhum catálogo disponível" quando o endereço não abria; agora diz qual é, e tenta de novo a cada 30 s | só no computador | sim |
+| `ondemand-mensagem-falha` | On Demand dizia "Nenhum catálogo disponível" quando o endereço não abria; agora diz qual é, e tenta de novo a cada 30 s | em parte | sim |
 | `ondemand-filtro-sem-acervo` | com o acervo fora do ar, o filtro culpava os filtros escolhidos | **não** | sim |
 | `ondemand-novelinhas` | Novelinhas não abria com um filtro ativo ou sem o catálogo de filmes | em parte | sim |
 | `ondemand-escolha-escondida` | um filtro lento abria escondido noutra tela e prendia as setas | só no computador | sim |
@@ -37,13 +37,33 @@ aplicadas pelo `construir.mjs`.
 | `voltar-da-ficha` | VOLTAR na ficha não fazia nada ou andava em círculos com a tela do ator | sim | sim |
 | `voltar-lista-de-fontes` | VOLTAR com as Fontes abertas também saía da tela | sim | sim |
 | `player-saida-ao-carregar` | sair enquanto a fonte carregava deixava o filme tocar por trás | sim | sim |
-| `player-fim-do-filme` | no fim do filme, o app ficava parado no player | **não** | sim |
-| `episodio-visto-certo` | com falhas na numeração da lista, marcava o episódio errado como visto | **não** | sim |
+| `player-fim-do-filme` | no fim do filme, o app ficava parado no player | sim (com um episódio) | sim |
+| `episodio-visto-certo` | com falhas na numeração da lista, marcava o episódio errado como visto | em parte | sim |
 | `menu-relogio` | o relógio ficava por cima do botão dos Ajustes | sim | não (só sem `gap`) |
 | `conta-centrada` | os campos de e-mail e senha da Conta Saimo ficavam desalinhados | só no computador | não (só sem `gap`) |
+| `nav-ok-elemento-escondido` | no Ao vivo em tela cheia, o OK acionava um botão escondido: saltava para outro canal ou mexia nos favoritos | sim | sim |
+| `proximo-episodio-cancelar` | Cancelar, VOLTAR e o ajuste "Não" não impediam o próximo episódio de começar | em parte | sim |
+| `continuar-proximo-episodio` | parar no fim de um episódio tirava a série de "Continuar assistindo"; agora aponta para o seguinte | sim | sim |
+| `canal-tentar-de-novo` | um canal que falhou não podia ser escolhido de novo, e o aviso sumia | só no computador | sim |
+| `listas-proprias-sem-servidor` | com o servidor principal de canais fora do ar, as listas próprias também sumiam | só no computador | sim |
+| `canal-transmissao-acabou` | quando a transmissão caía, a imagem ficava parada; agora reconecta | só no computador | sim |
+| `ultimo-canal` | abrir em "Último Canal" mostrava a lista, mas não tocava nada | sim | sim |
+| `ao-vivo-vazio` | sem canais, o painel ficava vazio, sem explicação | sim | sim |
+| `inicio-listas-proprias` | só com listas próprias, "Ao vivo agora" no Início ficava vazio | só no computador | sim |
+| `aviso-versao-hora-certa` | o aviso de versão nova abria por cima de um canal, e as teclas agiam nos dois | só no computador | sim |
+| `aviso-versao-endereco` | o aviso mandava instalar o pacote oficial, que esta TV recusa | **não** | não |
+| `radio-fora-do-ar` | uma rádio que não abria continuava a dizer "AO VIVO" | só no computador | sim |
+| `radio-voltar` | VOLTAR de uma rádio ia para a primeira, e não para a escolhida | sim | sim |
+| `radio-vazia` | sem rádios, aparecia o texto do On Demand | só no computador | sim |
+| `guia-canal-atual` | o guia abria sempre no primeiro canal | sim | sim |
+| `eventos-vazio` | sem internet, dizia que não havia jogos (só muda o texto) | **não** | sim |
+| `perfis-foco` | o foco saltava depois de mudar uma opção | em parte | sim |
+| `listas-foco` | depois de "Atualizar", o foco saltava para "Salvar endereços", e outro OK reiniciava o app | só no computador | sim |
+| `historico-limpo` | "Limpar Histórico" não mostrava que tinha limpado | só no computador | sim |
+| `conta-muda-endereco` | um endereço de filmes mudado noutro aparelho só valia depois de reiniciar o app | **não** | sim |
 
 "Testada na TV": a correção foi exercitada na TV de 2017 ([testes](testes.md)). "Só no computador"
-quer dizer testada num Chromium 47 no computador, com listas inventadas. As marcadas "não" vêm da
+quer dizer testada num Chromium 47 ou no Edge atual, no computador, com listas inventadas e um player simulado. As marcadas "não" vêm da
 análise do código. A do aviso de versão nova (parte da `voltar-janelas-proprias`) também não foi
 testada na TV.
 
@@ -243,8 +263,8 @@ export const patches = [
 Regras aplicadas pelo `construir.mjs`:
 
 - cada trecho procurado tem de aparecer **exatamente uma vez**;
-- uma troca cujo texto novo já está no arquivo conta como aplicada, então montar duas vezes
-  não estraga nada;
+- uma troca cujo texto novo já está no arquivo, sem o antigo, conta como aplicada, então montar
+  duas vezes não estraga nada. Por isso o texto novo não pode ser um pedaço do trecho procurado;
 - sem `--forcar`, qualquer correção que não se encaixe interrompe a montagem;
 - com `--forcar`, ela é pulada **por inteiro** (nunca pela metade), assim como as que dependem
   dela (`depende`) e as que não acham os trechos exigidos (`requer`);

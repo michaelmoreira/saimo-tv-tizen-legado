@@ -10,20 +10,40 @@
 | Arquivo | sha256 |
 |---|---|
 | `SaimoTV-Samsung.wgt` oficial | `1796a5c96857207de4003ca8a986f65d4ea86287d1a3f05db03fc3014b5b11db` |
-| `saimo-tv.js` corrigido | `4fba74c1dac1eaed06b564e59d3be8c3fee5162cab0f36e8acd30074c2bbd942` |
+| `saimo-tv.js` corrigido | `7fe7d6ac4105909f870461f3d235198256cc7fc808804c15dacfcac98e6ef339` |
 | `polyfills.js` | `dcc86187b3a3d6cb25c0b4dae7dc2b67a6d728392b935bbdb7aa3b52813302f3` |
 
-**Datas:** 16 de dezembro (versão 1.0) e 24 de dezembro de 2026 (versão 1.1.0).
+**Datas:** 16 de dezembro (versão 1.0) e 24 de dezembro de 2026 (versões 1.1.0 e 1.2.0).
 
 **Método:** o app rodando na TV em modo de depuração. As teclas do controle foram enviadas pela
 rede e o resultado conferido na própria página (elemento com foco, janela no topo, estilos
 calculados), com a pausa em exceções ligada. As ferramentas estão em
 [depuracao.md](depuracao.md).
 
+### Resultados da versão 1.2.0
+
+Data: 24 de dezembro de 2026, na mesma TV. A versão testada é a da tabela de hashes acima.
+
+| Área | O que foi feito | Resultado |
+|---|---|---|
+| Instalação | `instalar.ps1` por cima da 1.1 | instala; ajustes e listas mantidos; sem erros nem exceções |
+| Ao vivo | abrir um canal pelo Início, mudar de canal com BAIXO, OK | mostra a barra e fica no mesmo canal |
+| Ao vivo | segurar OK, Favoritar, OK normal | o favorito não volta a mudar |
+| Ao vivo | "Abrir em: Último Canal", sem canais guardados | o último canal toca |
+| Guia | botão verde durante um canal | abre no canal que está passando |
+| Rádios | OK na terceira, VOLTAR | toca; o foco volta à terceira |
+| Perfis | OK duas vezes em "Ao abrir" | o foco fica na opção |
+| Séries | VOLTAR na caixa do próximo episódio | fecha e não volta a abrir |
+| Séries | sair no fim do episódio 1 | a ficha diz "Continuar (T1E2)" |
+| Séries | deixar um episódio chegar ao fim | volta à ficha, que oferece o seguinte; os dois ficam marcados como vistos |
+| Falhas | endereços de filmes e de canais que não existem | On Demand e Ao vivo dizem o que conferir |
+
 ### Resultados da versão 1.1.0
 
+Estes testes não foram todos repetidos na 1.2.0.
+
 Data: 24 de dezembro de 2026, na mesma TV e com o mesmo método, com um catálogo de filmes configurado.
-A versão testada é a da tabela de hashes acima.
+O `saimo-tv.js` testado tinha o sha256 `4fba74c1dac1…`.
 
 | Área | O que foi feito | Resultado |
 |---|---|---|
@@ -71,9 +91,9 @@ Os ajustes mudados durante os testes foram repostos.
 ### O que não foi testado
 
 - **Aviso de versão nova**: a correção do VOLTAR vem da análise do código.
-- **As correções marcadas "não" ou "só no computador"** em [patches.md](patches.md): fim de um filme,
-  episódio visto, perfil Kids e filtros com o acervo fora do ar, entre outras.
-- **Filmes e séries inteiros**: só foram tocados os primeiros segundos.
+- **As correções marcadas "não" ou "só no computador"** em [patches.md](patches.md): perfil Kids,
+  formulário da Conta e canal que cai a meio, entre outras.
+- **Filmes e séries inteiros**: só foram tocados os primeiros e os últimos segundos.
 - **Sair do app com o botão Home e voltar** durante a reprodução.
 - **Outros modelos** e outros anos de TV.
 - **Uso prolongado** (memória, horas seguidas).
@@ -86,9 +106,10 @@ Testado em 17 e 24 de dezembro de 2026, sem mexer na TV:
 |---|---|---|
 | Montagem | `node scripts/construir.mjs` a partir do `.wgt` baixado do GitHub oficial | `build/app` idêntico, arquivo a arquivo, ao app testado na TV |
 | ES5 | `npm run verificar-es5` | `saimo-tv.js` e `polyfills.js` são ES5 válido |
-| Versão não testada | `--versao 3.6.0 --forcar` | 26 de 34 correções aplicadas; as outras puladas com o motivo |
-| Testes automáticos | `npm test` | 22 testes: leitor de ZIP, transformações, regras das correções, montagem de ponta a ponta com um pacote falso, caminhos inseguros |
+| Versão não testada | `--versao 3.6.0 --forcar` | 42 de 54 correções aplicadas; as outras puladas com o motivo |
+| Testes automáticos | `npm test` | 23 testes: leitor de ZIP, transformações, regras das correções, montagem de ponta a ponta com um pacote falso, caminhos inseguros |
 | Instalador | `instalar.ps1 -SoEmpacotar` | gera o `.wgt` assinado, com o mesmo conteúdo do instalado na TV; recusa perfil inexistente |
+| Simulação | o app corrigido no Edge, com teclas, listas e um player inventados | os casos marcados "só no computador" da 1.2.0 funcionam, sem exceções |
 | Depuração | `avaliar.mjs`, `explorar.mjs` e `auditar.mjs` contra um Chromium local (Edge sem janela) e uma página de teste | teclas, foco, tecla longa, exceções e endereços mascarados funcionam |
 
 O `instalar.ps1` e o `depurar.mjs` foram usados contra a TV nos testes da 1.1.0.

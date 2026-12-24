@@ -20,7 +20,7 @@ export const hashes = {
   // saimo-tv.js de dentro do .wgt, sem alterações
   original: 'eef21a9cf712a243feaafc4344111674adb74fc5e885fb131ede87eb0a926674',
   // saimo-tv.js com todas as correções abaixo (é o que foi testado na TV)
-  corrigido: '4fba74c1dac1eaed06b564e59d3be8c3fee5162cab0f36e8acd30074c2bbd942',
+  corrigido: '7fe7d6ac4105909f870461f3d235198256cc7fc808804c15dacfcac98e6ef339',
 };
 
 export const patches = [
@@ -426,6 +426,260 @@ export const patches = [
       [
         'this.video.addEventListener("ended",function(){return _this236.ir(_this236.ep+1,!0);}),',
         'this.video.addEventListener("ended",function(){return _this236.ir(_this236.ep+1,!0);}),this.video.addEventListener("error",function(){_this236.video.getAttribute("src")&&(clearTimeout(_this236.esconder),_this236.episodio.textContent="Episódio "+_this236.ep+" não abriu. Tente outro episódio ou volte mais tarde.",_this236.topo.style.opacity="1");}),',
+      ],
+    ],
+  },
+  {
+    id: 'nav-ok-elemento-escondido',
+    titulo: 'Navegação: OK não aciona um botão escondido de outra tela (no Ao vivo, saltava para outro canal)',
+    fonte: 'tv-native/src/core/SpatialNav.ts (handleKeyDown)',
+    depende: ['nav-recuperar', 'nav-ok-elemento-removido'],
+    trocas: [
+      [
+        'else if(t===13){var _a23=this.currentElement;if(_a23&&!document.documentElement.contains(_a23)){',
+        'else if(t===13){var _a23=this.currentElement;if(_a23&&_a23.offsetParent===null&&document.documentElement.contains(_a23)){this.limpar();return this.recuperar(),!1;}if(_a23&&!document.documentElement.contains(_a23)){',
+      ],
+    ],
+  },
+  {
+    id: 'proximo-episodio-cancelar',
+    titulo: 'Séries: Cancelar, VOLTAR e o ajuste "Não" impedem mesmo o próximo episódio de começar',
+    fonte: 'tv-native/src/screens (player)',
+    trocas: [
+      [
+        '_this270.temProximoEpisodio()&&_this270.duration>0',
+        'oe.getPrefs().proximoAutomatico&&_this270.naoProximo!==_this270.chaveAtual&&_this270.temProximoEpisodio()&&_this270.duration>0',
+      ],
+      [
+        't.addEventListener("click",function(){_this278.hideNextEpisodePrompt();})',
+        't.addEventListener("click",function(){_this278.naoProximo=_this278.chaveAtual,_this278.hideNextEpisodePrompt();})',
+      ],
+      [
+        'this.subtitleModal.fechar(),this.hideNextEpisodePrompt());return;}',
+        'this.subtitleModal.fechar(),this.nextEpisodeOverlay.classList.contains("hidden")||(this.naoProximo=this.chaveAtual),this.hideNextEpisodePrompt());return;}',
+      ],
+    ],
+  },
+  {
+    id: 'continuar-proximo-episodio',
+    titulo: 'Séries: parar no fim de um episódio guarda o seguinte em "Continuar assistindo"',
+    fonte: 'tv-native/src/screens (player)',
+    trocas: [
+      [
+        'var e=L.currentVOD,_ref101=e.isSeries?this.numerosDoEpisodio():[0,0]',
+        'if(L.currentVOD.isSeries&&this.duration>0&&this.currentTime/this.duration>.95&&this.temProximoEpisodio()){var nV=L.currentVOD,nS=nV.seasons||[],nI=L.currentSeasonIndex,nE=L.currentEpisodeIndex+1;nS[nI]&&nE>=nS[nI].episodes.length&&(nI++,nE=0);var nX=nS[nI]&&nS[nI].episodes[nE];if(nX){var nP=oe.getAllProgress();nP[nV.title]=W(W(W(W({},nP[nV.title]),{title:nV.title,position:0,duration:0,percent:0,updatedAt:Date.now(),season:nS[nI].seasonNumber||nI+1,episode:nX.episodeNumber||nE+1,tipo:"s"}),nV.year?{ano:String(nV.year)}:{}),this.dadosDoAddon()),localStorage.setItem(oe.PROGRESS_KEY,JSON.stringify(nP));return;}}var e=L.currentVOD,_ref101=e.isSeries?this.numerosDoEpisodio():[0,0]',
+      ],
+    ],
+  },
+  {
+    id: 'canal-tentar-de-novo',
+    titulo: 'Ao vivo: um canal que falhou pode ser escolhido de novo, e o aviso não desaparece',
+    fonte: 'tv-native/src/screens/LiveScreen.ts',
+    trocas: [
+      [
+        '((s=L.currentChannel)==null?void 0:s.id)!==i.id&&_this221.tuneChannel(i)',
+        '(((s=L.currentChannel)==null?void 0:s.id)!==i.id||_this221.foraDoAr)&&_this221.tuneChannel(i)',
+      ],
+      [
+        'this.isTuning=!0;a=++this.tuneSeq;',
+        'this.isTuning=!0;this.foraDoAr=!1;a=++this.tuneSeq;',
+      ],
+      [
+        'this.zapHud.aviso(t>1?"Nenhuma fonte deste canal abriu agora. Tente de novo em alguns minutos.":"Este canal está fora do ar agora. Tente de novo em alguns minutos.");',
+        'this.foraDoAr=!0;this.isTuning=!1;this.zapHud.aviso(t>1?"Nenhuma fonte deste canal abriu agora. Tente de novo em alguns minutos.":"Este canal está fora do ar agora. Tente de novo em alguns minutos.",600);',
+      ],
+    ],
+  },
+  {
+    id: 'listas-proprias-sem-servidor',
+    titulo: 'Ao vivo: as listas próprias aparecem mesmo com o servidor principal de canais fora do ar',
+    fonte: 'tv-native/src (catálogo de canais)',
+    trocas: [
+      [
+        'console.warn("[SaimoTV] Falha ao baixar catálogo de canais:",_t58),this.channelsCache)',
+        'console.warn("[SaimoTV] Falha ao baixar catálogo de canais:",_t58),function(D){var o=oe.getCachedChannels()||[];return Ke.canais().catch(function(){return[];}).then(function(l){var c=o.concat(l);return D.canaisDeAddon(new Set(c.map(function(h){return h.name;}))).then(function(d){c=c.concat(d);c.forEach(function(h,u){h.number=u+1;});return D.channelsCache=D.soOQueATvAbre(c);});});}(this))',
+      ],
+      [
+        'if(!(o.length>0)){_context63.n=10;break;}',
+        'if(!(o.length>0)){throw new Error("catálogo vazio");}',
+      ],
+    ],
+  },
+  {
+    id: 'canal-transmissao-acabou',
+    titulo: 'Ao vivo: quando a transmissão cai, o app reconecta em vez de ficar com a imagem parada',
+    fonte: 'tv-native/src (reprodutor)',
+    depende: ['player-fim-do-filme'],
+    trocas: [
+      [
+        'L.currentScreen==="player"&&!(d>0&&p<d-30)&&L.setScreen("ficha");}',
+        'L.currentScreen==="live"?L.emit("player-erro","fim"):L.currentScreen==="player"&&!(d>0&&p<d-30)&&L.setScreen("ficha");}',
+      ],
+    ],
+  },
+  {
+    id: 'ultimo-canal',
+    titulo: 'Abrir em "Último Canal": o canal começa mesmo a tocar',
+    fonte: 'tv-native/src/screens/LiveScreen.ts',
+    trocas: [
+      [
+        't===0&&!L.currentChannel&&_this222.tuneDefaultChannel()',
+        'L.currentChannel||_this222.tuneDefaultChannel()',
+      ],
+    ],
+  },
+  {
+    id: 'ao-vivo-vazio',
+    titulo: 'Ao vivo: sem canais, diz o que conferir em vez de mostrar um painel vazio',
+    fonte: 'tv-native/src/components/ChannelDrawer.ts',
+    trocas: [
+      [
+        'this.totalEl.textContent=String(this.todos.length);',
+        'this.totalEl.textContent=String(this.todos.length);this.todos.length||setTimeout(function(){_this218.todos.length||(_this218.listaEl.textContent="Nenhum canal carregado. Se continuar assim, confira a internet e os endereços em Ajustes.");},0);',
+      ],
+    ],
+  },
+  {
+    id: 'inicio-listas-proprias',
+    titulo: 'Início: "Ao vivo agora" mostra os canais das listas próprias quando não há outros',
+    fonte: 'tv-native/src/screens (Início)',
+    trocas: [
+      [
+        's=e.filter(function(r){return t.has(r.name)||r.category.includes("Aberta")||r.category.includes("Esporte");}).slice(0,16)',
+        's=function(q){return q.length?q:e;}(e.filter(function(r){return t.has(r.name)||r.category.includes("Aberta")||r.category.includes("Esporte");})).slice(0,16)',
+      ],
+    ],
+  },
+  {
+    id: 'aviso-versao-hora-certa',
+    titulo: 'Aviso de versão nova: não aparece por cima de um canal, de um filme ou de outra janela',
+    fonte: 'tv-native/src/main.ts',
+    trocas: [
+      [
+        'case 5:Nn||(Nn=new Fn(),',
+        'case 5:if(B.pausado||B.trapContainer||["live","player","novelinha","radios","perfis"].indexOf(L.currentScreen)>=0){setTimeout(function(){su().catch(function(){});},6e5);return _context93.a(2);}Nn||(Nn=new Fn(),',
+      ],
+    ],
+  },
+  {
+    id: 'aviso-versao-endereco',
+    titulo: 'Aviso de versão nova: aponta para este projeto, porque o pacote oficial não instala nesta TV',
+    fonte: 'tv-native/src (aviso de versão nova)',
+    trocas: [
+      [
+        'e=Se.isTizen?"saimo-tv.com.br/samsung":"saimo-tv.com.br/lg";',
+        'e=Se.isTizen?"github.com/michaelmoreira/saimo-tv-tizen-legado (quando houver lá uma versão para esta TV)":"saimo-tv.com.br/lg";',
+      ],
+    ],
+  },
+  {
+    id: 'radio-fora-do-ar',
+    titulo: 'Rádios: uma estação que não abre diz "FORA DO AR AGORA" em vez de "AO VIVO"',
+    fonte: 'tv-native/src/screens (Rádios)',
+    trocas: [
+      [
+        'window.addEventListener("keydown",function(t){return _this284.teclas(t);},!0);',
+        'window.addEventListener("keydown",function(t){return _this284.teclas(t);},!0),L.on("player-erro",function(){if(L.currentScreen==="radios"&&!_this284.tocando.classList.contains("hidden")){var e=_this284.tocando.querySelector(".selo");e&&(e.textContent="FORA DO AR AGORA");}});',
+      ],
+    ],
+  },
+  {
+    id: 'radio-voltar',
+    titulo: 'Rádios: VOLTAR devolve o foco à estação escolhida',
+    fonte: 'tv-native/src/screens (Rádios)',
+    trocas: [
+      [
+        'this.fechar(),B.focus(this.fileiras.querySelector(".tv-card"))',
+        'this.fechar(),B.focus(document.getElementById("card-radio_"+this.atual)||this.fileiras.querySelector(".tv-card"))',
+      ],
+    ],
+  },
+  {
+    id: 'radio-vazia',
+    titulo: 'Rádios: sem estações, a tela diz isso',
+    fonte: 'tv-native/src/screens (Rádios)',
+    trocas: [
+      [
+        'B.focus(this.fileiras.querySelector(".tv-card")));case 3:return _context129.a(2)',
+        'B.focus(this.fileiras.querySelector(".tv-card")),this.estacoes.length||this.hero.setDefault("Rádios","Nenhuma rádio disponível agora.",""));case 3:return _context129.a(2)',
+      ],
+    ],
+  },
+  {
+    id: 'guia-canal-atual',
+    titulo: 'Guia: abre no canal que está passando',
+    fonte: 'tv-native/src/screens (Guia)',
+    trocas: [
+      [
+        'var e=this.channelListEl.querySelector(".tv-guide-channel-item");',
+        'var e=L.currentChannel&&document.getElementById("guide-ch-"+L.currentChannel.id)||this.channelListEl.querySelector(".tv-guide-channel-item");',
+      ],
+    ],
+  },
+  {
+    id: 'eventos-vazio',
+    titulo: 'Eventos: o texto sem jogos já não garante que não há nenhum',
+    fonte: 'tv-native/src/screens (Eventos)',
+    trocas: [
+      [
+        'this.hero.setDefault("Eventos","Nenhum jogo agora.","")',
+        'this.hero.setDefault("Eventos","Nenhum jogo encontrado agora.","Se a internet falhou, abra Eventos de novo daqui a pouco.")',
+      ],
+    ],
+  },
+  {
+    id: 'perfis-foco',
+    titulo: 'Perfis: o foco fica na opção que acabou de ser mudada',
+    fonte: 'tv-native/src/screens (Perfis)',
+    trocas: [
+      [
+        'window.setTimeout(function(){return B.focus(a);},30)',
+        'window.setTimeout(function(){var c=B.getCurrent();c&&c.hasAttribute("data-acao")&&_this208.element.contains(c)||B.focus(a);},30)',
+      ],
+      [
+        'window.setTimeout(function(){return B.focus(e?_this209.element.querySelector(".tv-perfil-opcao.on"):i);},30)',
+        'window.setTimeout(function(){var c=B.getCurrent();c&&c.hasAttribute("data-acao")&&_this209.element.contains(c)||B.focus(e?_this209.element.querySelector(".tv-perfil-opcao.on"):i);},30)',
+      ],
+    ],
+  },
+  {
+    id: 'listas-foco',
+    titulo: 'Minhas listas e Addons: o foco fica no botão usado, em vez de saltar para "Salvar endereços"',
+    fonte: 'tv-native/src/screens (Minhas listas, Addons)',
+    trocas: [
+      [
+        'd.textContent=l,d.addEventListener("click",c),s.appendChild(d);};a("Editar"',
+        'd.textContent=l,d.id="ml-b-"+e.id+"-"+s.querySelectorAll(".tv-btn").length,d.addEventListener("click",c),s.appendChild(d);};a("Editar"',
+      ],
+      [
+        'd.textContent=l,d.addEventListener("click",c),i.appendChild(d);};a("Testar"',
+        'd.textContent=l,d.id="ad-b-"+t.id+"-"+i.querySelectorAll(".tv-btn").length,d.addEventListener("click",c),i.appendChild(d);};a("Testar"',
+      ],
+    ],
+  },
+  {
+    id: 'historico-limpo',
+    titulo: 'Ajustes: "Limpar Histórico" confirma que limpou',
+    fonte: 'tv-native/src/screens (Ajustes)',
+    trocas: [
+      [
+        'o&&(o.textContent="Histórico limpo");}',
+        'o&&(o.textContent="Histórico limpo");return"fica";}',
+      ],
+      [
+        'function(){c(),_this297.renderSettings();}',
+        'function(){c()!=="fica"&&_this297.renderSettings();}',
+      ],
+    ],
+  },
+  {
+    id: 'conta-muda-endereco',
+    titulo: 'Conta Saimo: um endereço de filmes mudado noutro aparelho vale logo, sem reiniciar o app',
+    fonte: 'tv-native/src/main.ts',
+    trocas: [
+      [
+        'F.invalidateDestaquesCache();_context137.n=16;',
+        'a&&(F.destaquesCache=[],F.destaquesFetchedAt=0,F.vodCache=[],F.vodFetchedAt=0,F.fichasMap.clear(),F.basesCache=[],F.marcasCache=null,F.detalhesMap=null,F.categoriasMap=null,F.colecoesMapa=null,F.colecoesLista=[],F.novelinhasCache=null,localStorage.removeItem(oe.CACHED_DESTAQUES_KEY)),F.invalidateDestaquesCache();_context137.n=16;',
       ],
     ],
   },

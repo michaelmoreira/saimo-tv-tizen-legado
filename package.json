@@ -1,6 +1,6 @@
 {
   "name": "saimo-tv-tizen-legado",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "description": "Faz o Saimo TV funcionar em TVs Samsung antigas (Tizen 3.0, 2017): camada de compatibilidade e correções aplicadas ao pacote oficial.",
   "type": "module",

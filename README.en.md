@@ -39,7 +39,7 @@ It takes the official package (`SaimoTV-Samsung.wgt`) and, on your computer:
 - lowers the minimum Tizen version to 3.0;
 - adds a **compatibility layer** ([`src/polyfills.js`](src/polyfills.js)) that emulates what
   Chromium 47 lacks, only when it lacks it;
-- applies **34 fixes** to `saimo-tv.js` ([list and explanation](docs/en/patches.md)): focus that
+- applies **54 fixes** to `saimo-tv.js` ([list and explanation](docs/en/patches.md)): focus that
   no longer gets lost, arrows that prefer the same row, BACK that closes the right window, On
   Demand that loads from more servers, Multi tela hidden;
 - packages, signs and installs the app on the TV with Tizen Studio.

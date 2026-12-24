@@ -55,6 +55,12 @@ export function validarDefinicoes(patches) {
       if (!vistos.has(d)) throw new Error(`Lista de correções inválida: "${p.id}" depende de "${d}", que tem de vir antes.`);
     }
     if (!Array.isArray(p.trocas) || !p.trocas.length) throw new Error(`Lista de correções inválida: "${p.id}" sem trocas.`);
+    for (const [procurar, substituir] of p.trocas) {
+      // Senão a troca pareceria já aplicada, e seria saltada em silêncio.
+      if (procurar.includes(substituir)) {
+        throw new Error(`Lista de correções inválida: em "${p.id}", o texto novo já está dentro do trecho procurado.`);
+      }
+    }
     vistos.add(p.id);
   }
 }
@@ -63,7 +69,7 @@ const resumir = (t) => JSON.stringify(t.length > 40 ? `${t.slice(0, 40)}…` : t
 
 // Aplica as correções ao saimo-tv.js.
 //   - cada troca procura um trecho que tem de aparecer exatamente uma vez;
-//   - uma troca cujo texto novo já está lá é considerada aplicada (pode rodar duas vezes);
+//   - uma troca cujo texto novo já está lá, sem o antigo, é considerada aplicada (pode rodar duas vezes);
 //   - "requer": trechos que têm de existir, senão a correção é pulada;
 //   - "depende": correções que têm de ter sido aplicadas antes, senão a correção é pulada.
 // Sem "forcar", qualquer correção que não se encaixe é um erro. Com "forcar", ela é pulada
@@ -81,7 +87,8 @@ export function aplicarPatches(texto, patches, forcar = false) {
     let novo = texto;
     if (!falhou) {
       for (const [procurar, substituir] of p.trocas) {
-        if (novo.includes(substituir)) continue; // já aplicada
+        // Já aplicada: o texto novo está lá e, fora dele, não sobra o trecho antigo.
+        if (novo.includes(substituir) && !novo.split(substituir).join('\0').includes(procurar)) continue;
         const n = contar(novo, procurar);
         if (n !== 1) { falhou = `trecho ${resumir(procurar)} encontrado ${n} vez(es), esperado 1`; break; }
         novo = novo.replace(procurar, () => substituir);

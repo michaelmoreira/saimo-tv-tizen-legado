@@ -107,6 +107,15 @@ test('lista de correções mal definida é recusada', () => {
   assert.throws(() => validarDefinicoes([P('a', [])]), /sem trocas/);
 });
 
+test('texto novo que já existe no original não passa por troca aplicada', () => {
+  assert.throws(
+    () => aplicarPatches('x&&y&&z()', [{ id: 'a', trocas: [['x&&y&&z()', 'y&&z()']] }]),
+    /já está dentro do trecho procurado/,
+  );
+  const r = aplicarPatches('novo; antigo', [{ id: 'a', trocas: [['antigo', 'novo']] }]);
+  assert.equal(r.texto, 'novo; novo');
+});
+
 test('arquivos de patches/ estão bem formados', async () => {
   const arquivos = fs.readdirSync(path.join(RAIZ, 'patches')).filter((f) => f.endsWith('.mjs'));
   assert.ok(arquivos.length > 0);

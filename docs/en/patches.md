@@ -20,7 +20,7 @@ applied by `construir.mjs`. Their ids and titles are in Portuguese; this page ex
 | `voltar-caixa-codigo` | BACK in the code or password box went to the home screen | yes | yes (#10) |
 | `multi-tela-um-decodificador` | Multi tela hidden where it can't work | yes | no (Tizen 2 and 3 only) |
 | `catalogo-404-com-parametro` | some servers reject (404) requests with `?t=…`, so the catalog came back empty; and a silent server kept the screen waiting | yes | yes |
-| `ondemand-mensagem-falha` | On Demand said "no catalog available" when the address didn't open; it now names it and retries every 30 s | computer only | yes |
+| `ondemand-mensagem-falha` | On Demand said "no catalog available" when the address didn't open; it now names it and retries every 30 s | partly | yes |
 | `ondemand-filtro-sem-acervo` | with the catalog down, filtering blamed the chosen filters | **no** | yes |
 | `ondemand-novelinhas` | Novelinhas (short soaps) didn't open with a filter on or without the movie catalog | partly | yes |
 | `ondemand-escolha-escondida` | a slow filter picker opened hidden on another screen and blocked the arrows | computer only | yes |
@@ -37,13 +37,33 @@ applied by `construir.mjs`. Their ids and titles are in Portuguese; this page ex
 | `voltar-da-ficha` | BACK on the detail page did nothing or looped with the actor screen | yes | yes |
 | `voltar-lista-de-fontes` | BACK with the sources list open also left the screen | yes | yes |
 | `player-saida-ao-carregar` | leaving while the source was loading let the movie play behind another screen | yes | yes |
-| `player-fim-do-filme` | at the end of a movie, the app stayed stuck in the player | **no** | yes |
-| `episodio-visto-certo` | with gaps in the list's numbering, the wrong episode was marked as watched | **no** | yes |
+| `player-fim-do-filme` | at the end of a movie, the app stayed stuck in the player | yes (with an episode) | yes |
+| `episodio-visto-certo` | with gaps in the list's numbering, the wrong episode was marked as watched | partly | yes |
 | `menu-relogio` | the clock covered the Settings button | yes | no (only without `gap`) |
 | `conta-centrada` | the Conta Saimo (account) e-mail and password fields were misaligned | computer only | no (only without `gap`) |
+| `nav-ok-elemento-escondido` | in full-screen live TV, OK pressed a hidden button: it jumped to another channel or changed the favorites | yes | yes |
+| `proximo-episodio-cancelar` | Cancelar (cancel), BACK and the "Não" (no) setting didn't stop the next episode from starting | partly | yes |
+| `continuar-proximo-episodio` | stopping at the end of an episode removed the series from "Continuar assistindo" (continue watching); it now points to the next one | yes | yes |
+| `canal-tentar-de-novo` | a channel that had failed couldn't be chosen again, and the message disappeared | computer only | yes |
+| `listas-proprias-sem-servidor` | with the main channel server down, the user's own playlists disappeared too | computer only | yes |
+| `canal-transmissao-acabou` | when the stream dropped, the picture froze; it now reconnects | computer only | yes |
+| `ultimo-canal` | opening on "Último Canal" (last channel) showed the list but played nothing | yes | yes |
+| `ao-vivo-vazio` | with no channels, the panel was empty, with no explanation | yes | yes |
+| `inicio-listas-proprias` | with only the user's own playlists, "Ao vivo agora" (live now) on the home screen was empty | computer only | yes |
+| `aviso-versao-hora-certa` | the new-version notice opened over a channel, and the keys acted on both | computer only | yes |
+| `aviso-versao-endereco` | the notice said to install the official package, which this TV refuses | **no** | no |
+| `radio-fora-do-ar` | a radio station that didn't open still said "AO VIVO" (live) | computer only | yes |
+| `radio-voltar` | BACK from a radio station went to the first one, not the chosen one | yes | yes |
+| `radio-vazia` | with no radio stations, the On Demand text appeared | computer only | yes |
+| `guia-canal-atual` | the guide always opened on the first channel | yes | yes |
+| `eventos-vazio` | without internet, it said there were no games (text change only) | **no** | yes |
+| `perfis-foco` | the focus jumped after changing an option | partly | yes |
+| `listas-foco` | after "Atualizar" (refresh), the focus jumped to "Salvar endereços" (save addresses), and another OK restarted the app | computer only | yes |
+| `historico-limpo` | "Limpar Histórico" (clear history) didn't show that it had worked | computer only | yes |
+| `conta-muda-endereco` | a movie address changed on another device only took effect after restarting the app | **no** | yes |
 
 "Tested on the TV": the fix was exercised on the 2017 TV ([testing](testing.md)). "Computer only"
-means tested in Chromium 47 on a computer, with made-up lists. The ones marked "no" come from code
+means tested in Chromium 47 or a current Edge on a computer, with made-up lists and a simulated player. The ones marked "no" come from code
 analysis. The new-version notice fix (part of `voltar-janelas-proprias`) wasn't tested on the TV
 either.
 
@@ -245,8 +265,8 @@ export const patches = [
 Rules enforced by `construir.mjs`:
 
 - each searched excerpt must appear **exactly once**;
-- a replacement whose new text is already in the file counts as applied, so building twice
-  doesn't break anything;
+- a replacement whose new text is already in the file, without the old one, counts as applied, so
+  building twice doesn't break anything. That's why the new text can't be a piece of the searched excerpt;
 - without `--forcar` ("force"), any fix that doesn't fit stops the build;
 - with `--forcar`, the fix is skipped **as a whole** (never halfway), and so are the fixes that
   depend on it (`depende`) and the ones whose required excerpts aren't found (`requer`);

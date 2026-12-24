@@ -81,6 +81,10 @@ que recusam pedidos com parâmetros ([patches.md](patches.md#on-demand-catálogo
 Pode acontecer se o botão Home da TV for apertado durante um canal ou um filme (visto só no código,
 ainda não na TV). Troque de canal ou abra o título de novo.
 
+### "Áudio Inteligente" e "Modo Zero Delay" não fazem nada
+
+É assim no app oficial 3.6.1: os dois ajustes são guardados, mas nenhuma parte do player os lê.
+
 ### A Multi tela não aparece
 
 Foi escondida de propósito: esta TV só toca um vídeo de cada vez, e a Multi tela precisa de

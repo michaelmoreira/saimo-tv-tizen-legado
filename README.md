@@ -36,7 +36,7 @@ Pega o pacote oficial (`SaimoTV-Samsung.wgt`) e, no seu computador:
 - baixa a versão mínima do Tizen para 3.0;
 - acrescenta uma **camada de compatibilidade** ([`src/polyfills.js`](src/polyfills.js)) que
   emula o que falta no Chromium 47, só quando falta;
-- aplica **34 correções** no `saimo-tv.js` ([lista e explicação](docs/patches.md)): foco que não
+- aplica **54 correções** no `saimo-tv.js` ([lista e explicação](docs/patches.md)): foco que não
   se perde, setas que preferem a mesma linha, VOLTAR que fecha a janela certa, On
   Demand que carrega com mais servidores, Multi tela escondida;
 - empacota, assina e instala na TV com o Tizen Studio.

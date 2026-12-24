@@ -111,8 +111,8 @@ hash e monta o app corrigido em `build\app`. O resultado esperado:
   [ok] config.xml: required_version 5.5 -> 3.0
   [ok] index.html: polyfills.js carregado antes do saimo-tv.js
   [ok] polyfills.js copiado (camada de compatibilidade)
-  [ok] saimo-tv.js: 34 de 34 correções aplicadas
-  [ok] saimo-tv.js idêntico ao testado na TV (sha256 4fba74c1dac1…)
+  [ok] saimo-tv.js: 54 de 54 correções aplicadas
+  [ok] saimo-tv.js idêntico ao testado na TV (sha256 7fe7d6ac4105…)
 ```
 
 Se já tiver o `.wgt` baixado, use `node scripts/construir.mjs --wgt caminho\SaimoTV-Samsung.wgt`.
