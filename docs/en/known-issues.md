@@ -59,6 +59,15 @@ Saimo TV is a player: the content comes from the playlists you set up under
 section stays empty, check the playlist URL with whoever provides it: if it doesn't open, there is
 nothing to show. This project doesn't include or recommend playlists.
 
+In On Demand, the message shows the address that didn't open: check it letter by letter. If the
+address is right and your version is older than 1.1.0, update: the app didn't load the catalog from
+servers that reject requests with parameters ([patches.md](patches.md#on-demand-empty-catalog)).
+
+### The picture freezes after leaving the app and coming back
+
+It may happen if the TV's Home button is pressed during a channel or a movie (seen only in the code,
+not on the TV yet). Change the channel or open the title again.
+
 ### Multi tela doesn't show up
 
 It was hidden on purpose: this TV can only play one video at a time, and Multi tela needs two.
@@ -84,8 +93,7 @@ doesn't respond, the image doesn't show up. It isn't a problem with the app or t
 ### The remote stopped responding in a menu
 
 This was an app bug that the fixes solve (the focus got lost when the screen was redrawn). The bug
-also exists in the official app and was reported to Saimo TV
-([#9](https://github.com/SaimoTV/Saimo-Site/issues/9)). If it still happens:
+also exists in the official app and was reported to Saimo TV. If it still happens:
 
 1. press BACK and open the menu again;
 2. if you can, record what happened with the [debugging tools](debugging.md) and

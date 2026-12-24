@@ -10,16 +10,39 @@
 | File | sha256 |
 |---|---|
 | official `SaimoTV-Samsung.wgt` | `1796a5c96857207de4003ca8a986f65d4ea86287d1a3f05db03fc3014b5b11db` |
-| patched `saimo-tv.js` | `d7031b2662930f3333ac332d09e3db7e2a57875353bb89c2003bee2fc869aef0` |
-| `polyfills.js` | `c1e5c574cdb6ad55ef73cc10ec19c6115d2df9d03790a485193367faf71be759` |
+| patched `saimo-tv.js` | `4fba74c1dac1eaed06b564e59d3be8c3fee5162cab0f36e8acd30074c2bbd942` |
+| `polyfills.js` | `dcc86187b3a3d6cb25c0b4dae7dc2b67a6d728392b935bbdb7aa3b52813302f3` |
 
-**Date:** December 16, 2026.
+**Dates:** December 16 (version 1.0) and December 24, 2026 (version 1.1.0).
 
 **Method:** the app running on the TV in debug mode. The remote keys were sent over the network
 and the result was checked on the page itself (focused element, topmost window, computed styles),
 with pause on exceptions turned on. The tools are described in [debugging.md](debugging.md).
 
-### Results
+### Results for version 1.1.0
+
+Date: December 24, 2026, on the same TV and with the same method, with a movie catalog configured. The
+tested version is the one in the hash table above.
+
+| Area | What was done | Result |
+|---|---|---|
+| Installation | `instalar.ps1` over 1.0 | installs; settings and playlists kept |
+| Tabs | open all ten and move through them with the arrows (before the fixes) | no app exceptions |
+| Ajustes (settings) | RIGHT and LEFT on a group | the focus no longer jumps to the top menu |
+| On Demand | open it with a server that rejects parameters | 690 cards in 29 rows; empty before |
+| On Demand | Novelinhas (short soaps), with no filter on | shows the list |
+| Detail page | up arrow, OK, arrows, OK and BACK on the synopsis | it covers the screen; the focus behind it doesn't move; OK and BACK close only the synopsis |
+| Detail page | open Fontes (sources) and press BACK | closes only the list, and the focus returns to the page |
+| Detail page | open an actor and press BACK twice | detail page, then On Demand |
+| Detail page | Títulos Parecidos (similar titles), without opening Search first | they appear |
+| Player | play two movies and press BACK | they play (2 and 12 seconds to start, depending on the source); BACK opens the detail page |
+| Player | BACK right after Assistir (watch), on a series | nothing keeps playing |
+| Title starting with a digit | open the detail page | finds the sources |
+| Ao vivo (live) | open the tab | the channel plays |
+
+### Results for version 1.0
+
+Not all of these tests were repeated on 1.1.0.
 
 The app's tabs and menus have Portuguese names; the English meaning is in parentheses.
 
@@ -48,33 +71,28 @@ The settings changed during the tests were put back.
 
 ### What was not tested
 
-- **Full synopsis** and **new-version notice**: it wasn't possible to open a movie's detail page
-  (the configured catalog was empty) or the notice (3.6.1 was the latest version). The
-  `sinopse-camada` and `nav-ignorar-com-sinopse` fixes and part of `voltar-janelas-proprias` come
-  from code analysis ([patches.md](patches.md)). Later, the synopsis bugs were reproduced in a
-  browser with Saimo TV's source code ([patches.md](patches.md#full-synopsis)); the fixes
-  themselves are still untested.
-- **Movie and series playback** (On Demand), for the same reason.
+- **New-version notice**: the BACK fix comes from code analysis.
+- **The fixes marked "no" or "computer only"** in [patches.md](patches.md): the end of a movie, watched
+  episodes, the Kids profile and filters with the catalog down, among others.
+- **Whole movies and episodes**: only the first seconds were played.
+- **Leaving the app with the Home button and coming back** during playback.
 - **Other models** and other TV years.
 - **Long use** (memory, hours in a row).
 
 ## In this repository
 
-Tested on December 17, 2026, without touching the TV:
+Tested on December 17 and 24, 2026, without touching the TV:
 
 | What | How | Result |
 |---|---|---|
 | Build | `node scripts/construir.mjs` from the `.wgt` downloaded from the official GitHub | `build/app` identical, file by file, to the app tested on the TV |
 | ES5 | `npm run verificar-es5` | `saimo-tv.js` and `polyfills.js` are valid ES5 |
-| Untested version | `--versao 3.6.0 --forcar` | 8 of 12 fixes applied; the others skipped, with the reason |
+| Untested version | `--versao 3.6.0 --forcar` | 26 of 34 fixes applied; the others skipped, with the reason |
 | Automated tests | `npm test` | 22 tests: ZIP reader, transformations, patch rules, end-to-end build with a fake package, unsafe paths |
 | Installer | `instalar.ps1 -SoEmpacotar` | creates the signed `.wgt`, with the same contents as the one installed on the TV; rejects a profile that doesn't exist |
 | Debugging | `avaliar.mjs`, `explorar.mjs` and `auditar.mjs` against a local Chromium (headless Edge) and a test page | keys, focus, long key press, exceptions and masked URLs work |
 
-**Not tested in this form:** the installation step of `instalar.ps1` (during development, the
-installation was done with the same Tizen CLI commands, but naming the TV by its name instead of
-its IP address), `depurar.mjs` and the other debugging tools against the TV. They are cleaned-up
-versions of the scripts used in the tests above.
+`instalar.ps1` and `depurar.mjs` were used against the TV in the 1.1.0 tests.
 
 ## Checklist for a new TV or version
 

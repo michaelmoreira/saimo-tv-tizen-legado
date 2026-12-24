@@ -26,6 +26,7 @@ installation, but Chromium 47 is from 2015 and lacks several features that Saimo
 | `KeyboardEvent.key` | Chrome 51 | `e.key` is `undefined`, and the code that reads it doesn't recognize the key |
 | `forEach` and `[...list]` on DOM lists (`NodeList`) | Chrome 51 | error (`TypeError`): the method doesn't exist and the list isn't iterable |
 | `Object.getOwnPropertyDescriptors` | Chrome 54 | error (`TypeError`) when copying objects with `{...object}` |
+| `AbortController` tied to `fetch` | Chrome 66 | request time limits don't work: a server that doesn't answer keeps the screen waiting forever |
 | `play()` returning a Promise | Chrome 50 | `video.play().catch(...)` throws, because `play()` returns `undefined` |
 
 The app itself already ships some fallbacks for older TVs, in `tv-native/src/core/polyfills.ts`
@@ -78,7 +79,11 @@ only exception is the `window.__umDecodificador` flag ("single decoder"), which 
 `findLast`, `findLastIndex`, `toSorted`, `toReversed`, `toSpliced`, `with`,
 `String.prototype.at`, `matchAll`, `Promise.any`, `structuredClone` (via JSON),
 `crypto.randomUUID` and a simple `Intl.RelativeTimeFormat` in Portuguese ("há 5 minutos", "5
-minutes ago").
+minutes ago"),
+and an `Intl.DisplayNames` with the most common countries and languages.
+
+With `fetch` tied to the app's `AbortController`, time limits work again: the wait ends, although
+the request itself isn't canceled.
 
 It also replaces `Array.prototype.sort` with a **stable** version if the engine's isn't: the old
 V8 doesn't keep the order of items that compare as equal, so the result of a sort could change

@@ -1,15 +1,31 @@
 # Histórico de versões
 
+## 1.1.0 (2026-12-24)
+
+22 correções novas (34 no total), depois de uma revisão completa do app. A lista, com o que foi
+testado na TV e o que não foi, está em [docs/patches.md](docs/patches.md).
+
+- **On Demand:** o catálogo carrega de servidores que recusam pedidos com parâmetros; se não abrir, a
+  mensagem diz qual é o endereço, e o app tenta de novo sozinho.
+- **Filmes e séries:** VOLTAR durante um filme abre a ficha, e na ficha volta à tela de onde ela foi
+  aberta; com as Fontes abertas só fecha a lista. Sair enquanto a fonte carrega já não deixa o filme
+  tocar por trás. Títulos que começam por número ou acento acham as fontes.
+- **Ficha:** a sinopse alcança-se com as setas; capa certa; Títulos Parecidos.
+- **Navegação:** as setas para os lados já não saltam para o menu do topo.
+- **Visual:** o relógio já não cobre o botão dos Ajustes; campos da Conta alinhados.
+- **Camada de compatibilidade:** os limites de tempo dos pedidos funcionam; nomes de países e línguas
+  em português.
+- **`instalar.ps1` e `depurar.mjs`:** funcionam quando a TV já está conectada (antes diziam que ela
+  não respondia).
+- Removidas as ligações para as issues do Saimo TV: o repositório deixou de ser público.
+
 ## 1.0.1 (2026-12-17)
 
 Só documentação: o app montado não muda.
 
 - Documentação em inglês: `README.en.md`, `docs/en/` e `THIRD-PARTY.md`. O `CONTRIBUTING.md`
   passa a ter as duas línguas.
-- Ligações para os defeitos reportados ao Saimo TV:
-  [#9](https://github.com/SaimoTV/Saimo-Site/issues/9),
-  [#10](https://github.com/SaimoTV/Saimo-Site/issues/10) e
-  [#11](https://github.com/SaimoTV/Saimo-Site/issues/11).
+- Ligações para os defeitos reportados ao Saimo TV (issues #9, #10 e #11, que já não são públicas).
 - Correções na documentação:
   - a navegação original já dá algum peso aos itens da mesma linha (`nav-mesmo-eixo`);
   - o app oficial já põe margens no lugar do `gap` em boa parte dos componentes;

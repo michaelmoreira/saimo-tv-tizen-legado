@@ -9,31 +9,55 @@ aplicadas pelo `construir.mjs`.
 |---|---|---|---|
 | `nav-historico-foco` | base: lembra os últimos itens focados | sim | — |
 | `nav-recuperar` | base: função que devolve o foco a um item que existe | sim | — |
-| `nav-ok-elemento-removido` | OK não fazia nada depois de a tela ser redesenhada | sim | sim ([#9][i9]) |
-| `nav-foco-apos-ok` | o foco sumia quando o OK redesenhava a tela | sim | sim ([#9][i9]) |
-| `nav-setas-elemento-removido` | setas mandavam o foco para o menu do topo depois de um redesenho | sim | sim ([#9][i9]) |
-| `nav-vigia-foco` | rede de segurança: recupera o foco perdido depois de cada tecla | sim | sim ([#9][i9]) |
-| `nav-mesmo-eixo` | setas pulavam na diagonal em vez de ir para o vizinho direto | sim | depende da tela |
-| `sinopse-camada` | a sinopse inteira não cobria a tela (`inset`) | **não** | TVs até 2022 ([#11][i11]) |
-| `nav-ignorar-com-sinopse` | com a sinopse aberta, setas e OK mexiam no que estava por trás | **não** | sim ([#11][i11]) |
-| `voltar-janelas-proprias` | VOLTAR fechava a janela **e** mudava de tela | em parte | sim ([#10][i10]) |
-| `voltar-caixa-codigo` | VOLTAR na caixa de código ou senha ia para o Início | sim | sim ([#10][i10]) |
+| `nav-ok-elemento-removido` | OK não fazia nada depois de a tela ser redesenhada | sim | sim (#9) |
+| `nav-foco-apos-ok` | o foco sumia quando o OK redesenhava a tela | sim | sim (#9) |
+| `nav-setas-elemento-removido` | setas mandavam o foco para o menu do topo depois de um redesenho | sim | sim (#9) |
+| `nav-vigia-foco` | rede de segurança: recupera o foco perdido depois de cada tecla | sim | sim (#9) |
+| `nav-mesmo-eixo` | setas pulavam na diagonal, ou para o menu do topo, em vez de ir para o vizinho direto | sim | depende da tela |
+| `sinopse-camada` | a sinopse inteira não cobria a tela (`inset`) | sim | TVs até 2022 (#11) |
+| `nav-ignorar-com-sinopse` | com a sinopse aberta, setas e OK mexiam no que estava por trás | sim | sim (#11) |
+| `voltar-janelas-proprias` | VOLTAR fechava a janela **e** mudava de tela | em parte | sim (#10) |
+| `voltar-caixa-codigo` | VOLTAR na caixa de código ou senha ia para o Início | sim | sim (#10) |
 | `multi-tela-um-decodificador` | Multi tela escondida onde não pode funcionar | sim | não (só Tizen 2 e 3) |
+| `catalogo-404-com-parametro` | alguns servidores recusam (404) os pedidos com `?t=…`: o catálogo vinha vazio; e um servidor mudo deixava a tela à espera | sim | sim |
+| `ondemand-mensagem-falha` | On Demand dizia "Nenhum catálogo disponível" quando o endereço não abria; agora diz qual é, e tenta de novo a cada 30 s | só no computador | sim |
+| `ondemand-filtro-sem-acervo` | com o acervo fora do ar, o filtro culpava os filtros escolhidos | **não** | sim |
+| `ondemand-novelinhas` | Novelinhas não abria com um filtro ativo ou sem o catálogo de filmes | em parte | sim |
+| `ondemand-escolha-escondida` | um filtro lento abria escondido noutra tela e prendia as setas | só no computador | sim |
+| `detalhes-falha-passageira` | uma falha passageira nos detalhes durava até reiniciar o app | só no computador | sim |
+| `kids-novelinhas-e-addons` | no perfil Kids, Novelinhas e o filtro Origem ignoravam o limite de idade | **não** | sim |
+| `titulos-numero-e-acento` | títulos que começam por número, símbolo ou letra com acento não achavam fontes | em parte | sim |
+| `ficha-sinopse-com-setas` | não dava para chegar à sinopse com as setas | sim | sim |
+| `ficha-sem-sinopse` | sem sinopse, "Carregando…" ficava para sempre | só no computador | sim |
+| `ficha-capa-certa` | a ficha mostrava a capa do título anterior | só no computador | sim |
+| `ficha-parecidos` | "Títulos Parecidos" só aparecia depois de abrir a Busca | sim | sim |
+| `ator-foco` | na tela do ator, o OK agia na ficha escondida | só no computador | sim |
+| `novelinha-erro` | um episódio que não abre deixava a tela preta, sem aviso | só no computador | sim |
+| `voltar-do-filme` | VOLTAR durante um filme ia para o Início em vez da ficha | sim | sim |
+| `voltar-da-ficha` | VOLTAR na ficha não fazia nada ou andava em círculos com a tela do ator | sim | sim |
+| `voltar-lista-de-fontes` | VOLTAR com as Fontes abertas também saía da tela | sim | sim |
+| `player-saida-ao-carregar` | sair enquanto a fonte carregava deixava o filme tocar por trás | sim | sim |
+| `player-fim-do-filme` | no fim do filme, o app ficava parado no player | **não** | sim |
+| `episodio-visto-certo` | com falhas na numeração da lista, marcava o episódio errado como visto | **não** | sim |
+| `menu-relogio` | o relógio ficava por cima do botão dos Ajustes | sim | não (só sem `gap`) |
+| `conta-centrada` | os campos de e-mail e senha da Conta Saimo ficavam desalinhados | só no computador | não (só sem `gap`) |
 
-"Testada na TV": a correção foi exercitada na TV de 2017 ([testes](testes.md)). As da sinopse e
-do aviso de versão nova foram feitas a partir da análise do código: durante os testes não deu
-para abrir a ficha de um filme (o catálogo configurado estava vazio) nem o aviso (a 3.6.1 era a
-versão mais recente).
+"Testada na TV": a correção foi exercitada na TV de 2017 ([testes](testes.md)). "Só no computador"
+quer dizer testada num Chromium 47 no computador, com listas inventadas. As marcadas "não" vêm da
+análise do código. A do aviso de versão nova (parte da `voltar-janelas-proprias`) também não foi
+testada na TV.
 
 "Também nas TVs novas" vem da análise do código atual do Saimo TV (dezembro de 2026): "sim"
 quer dizer que a causa não depende do navegador. Só a TV de 2017 foi testada, mas os defeitos
 de foco e da sinopse também foram reproduzidos no Edge atual, com o `SpatialNav.ts` e a
 sinopse do código-fonte do Saimo TV, sem alterações. Esses casos foram reportados ao Saimo TV
-em 17 de dezembro de 2026: [#9][i9] (foco), [#10][i10] (VOLTAR) e [#11][i11] (sinopse).
+em 17 de dezembro de 2026: #9 (foco), #10 (VOLTAR) e #11 (sinopse).
 
-[i9]: https://github.com/SaimoTV/Saimo-Site/issues/9
-[i10]: https://github.com/SaimoTV/Saimo-Site/issues/10
-[i11]: https://github.com/SaimoTV/Saimo-Site/issues/11
+
+O repositório do código-fonte do Saimo TV (`SaimoTV/Saimo-Site`) deixou de ser público até 24 de
+dezembro de 2026, e com ele as issues #9, #10 e #11 citadas nesta página. Os caminhos em "código
+original" referem-se a esse repositório. O pacote oficial continua disponível em
+[saimo-downloads](https://github.com/SaimoTV/saimo-downloads/releases).
 
 ## Navegação: o foco que se perdia
 
@@ -58,7 +82,7 @@ antigo:
   anterior: nos Ajustes, grava de novo o mesmo valor, e nada muda.
 
 O código atual do Saimo TV ainda não verifica se o elemento focado continua no documento.
-Reportado em [#9][i9].
+Reportado em #9.
 
 **Correção.**
 
@@ -86,7 +110,8 @@ peso: um item em diagonal mais perto ainda pode ganhar do vizinho que está na m
 (esquerda e direita) ou na mesma coluna (cima e baixo).
 
 **Correção.** Os itens que se sobrepõem no outro eixo têm prioridade. Se não houver nenhum,
-vale o mais próximo, como antes.
+vale o mais próximo, como antes. Para os lados, as setas também já não saltam de um item da tela
+para o menu do topo.
 
 Esta não foi reportada ao Saimo TV: é um ajuste de comportamento, e o efeito depende da
 disposição de cada tela.
@@ -97,7 +122,7 @@ disposição de cada tela.
 **Código original:** `tv-native/src/screens/FichaScreen.ts` (`abrirSinopseInteira`) e
 `SpatialNav.ts` (`handleKeyDown`).
 
-**Sintoma** (não visto na TV: não foi possível abrir a sinopse durante os testes). Pelo código,
+**Sintoma** (visto num navegador, antes da correção). Pelo código,
 nas TVs sem `inset` a sinopse inteira abre sem cobrir a tela. Num teste no Edge atual, com o
 código-fonte do Saimo TV, as setas também moveram o foco na ficha por trás, e o OK não fechou a
 sinopse: ele clicava na sinopse da ficha, que abria uma camada nova enquanto a anterior fechava.
@@ -112,7 +137,7 @@ Um OK depois de uma seta acionava o botão focado por trás.
   Como os dois estão na `window`, na fase de captura, a navegação recebe a tecla primeiro, em
   qualquer navegador.
 
-Reportado em [#11][i11].
+Reportado em #11.
 
 **Correção.** A camada ganha a classe `tv-sinopse-aberta` e `top/right/bottom/left: 0`.
 Enquanto ela existe, a navegação ignora as teclas.
@@ -138,7 +163,7 @@ segundos fecham o app).
 
 As janelas criadas junto com as telas (as opções do canal no Ao vivo, os filtros do On Demand e
 as legendas do player) não têm o problema: o ouvinte delas é registrado antes do global, e o
-`stopImmediatePropagation()` delas impede o global de rodar. Reportado em [#10][i10].
+`stopImmediatePropagation()` delas impede o global de rodar. Reportado em #10.
 
 **Correção.**
 
@@ -146,6 +171,34 @@ as legendas do player) não têm o problema: o ouvinte delas é registrado antes
   deixa a janela tratar a tecla.
 - `voltar-caixa-codigo`: VOLTAR com a caixa de código aberta aperta o botão Cancelar dela; o
   foco volta ao ajuste de onde ela foi aberta.
+
+## On Demand: catálogo vazio
+
+**Correções:** `catalogo-404-com-parametro`, `ondemand-mensagem-falha` e as outras `ondemand-…`.
+
+**Sintoma.** Com um endereço de filmes válido, o On Demand mostrava "Nenhum catálogo disponível".
+
+**Causa.** O app acrescenta `?t=<hora>` a alguns pedidos (as fileiras, as fichas e as fontes) para
+não receber uma cópia antiga. Há servidores que respondem 404 a qualquer pedido com parâmetros,
+embora o mesmo arquivo exista sem eles. O app tratava isso como catálogo vazio.
+
+**Correção.** Se a resposta é 404 e o pedido tinha parâmetros, o app pede o mesmo arquivo sem eles.
+Só vale para os endereços configurados em Ajustes, Listas e fontes. Se mesmo assim o catálogo não
+abrir, a tela diz qual é o endereço e tenta de novo a cada 30 segundos.
+
+## Filmes e séries: VOLTAR e player
+
+**Correções:** `voltar-do-filme`, `voltar-da-ficha`, `voltar-lista-de-fontes`,
+`player-saida-ao-carregar` e `player-fim-do-filme`.
+
+**Causa.** Durante um filme, o player tratava o VOLTAR e abria a ficha, mas não impedia o tratamento
+global de rodar a seguir: ele já via a ficha como tela atual e saltava para o Início. A ficha, por
+sua vez, voltava à "tela anterior", que podia ser ela mesma ou a do ator. E o player continuava a
+abrir a fonte depois de o usuário sair.
+
+**Correção.** O player e a lista de fontes consomem a tecla. A ficha lembra a tela de onde foi aberta
+(On Demand, Busca, Início, Favoritos) e volta para lá. O player confere se ainda está na tela antes
+de começar a tocar.
 
 ## Multi tela
 

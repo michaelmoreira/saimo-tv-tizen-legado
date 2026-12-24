@@ -125,6 +125,48 @@
     });
   })();
 
+  /* Nomes de países e línguas da ficha (Intl.DisplayNames é do Chrome 81). Um código que não está
+     aqui devolve undefined, e o app usa o nome que veio do TMDB. */
+  if (W.Intl && !Intl.DisplayNames) {
+    var NOMES = {
+      region: { US: 'Estados Unidos', GB: 'Reino Unido', BR: 'Brasil', PT: 'Portugal', FR: 'França', DE: 'Alemanha', ES: 'Espanha', IT: 'Itália', JP: 'Japão', KR: 'Coreia do Sul', CN: 'China', IN: 'Índia', CA: 'Canadá', MX: 'México', AR: 'Argentina', AU: 'Austrália', TR: 'Turquia' },
+      language: { en: 'inglês', pt: 'português', es: 'espanhol', fr: 'francês', de: 'alemão', it: 'italiano', ja: 'japonês', ko: 'coreano', zh: 'chinês', hi: 'híndi', tr: 'turco', ru: 'russo' }
+    };
+    Intl.DisplayNames = function (l, o) { this._t = NOMES[o && o.type] || {}; };
+    Intl.DisplayNames.prototype.of = function (c) { return this._t[c]; };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 2b. fetch com "signal": sem AbortController nativo, o pedido ignora  */
+  /*     o limite de tempo do app e um servidor mudo deixa a tela parada. */
+  /*     O pedido em si não é cancelado; só a espera termina.             */
+  /* ------------------------------------------------------------------ */
+  if (W.fetch && typeof W.AbortController === 'undefined') {
+    var fetchNativo = W.fetch;
+    W.fetch = function (u, o) {
+      var s = o && o.signal;
+      if (!s) return fetchNativo.call(W, u, o);
+      function ate(p) {
+        return new Promise(function (res, rej) {
+          function parar() { var e = new Error('Aborted'); e.name = 'AbortError'; rej(e); }
+          if (s.aborted) { parar(); return; }
+          s.addEventListener('abort', parar);
+          p.then(
+            function (v) { s.removeEventListener('abort', parar); res(v); },
+            function (e) { s.removeEventListener('abort', parar); rej(e); }
+          );
+        });
+      }
+      return ate(fetchNativo.call(W, u, o)).then(function (r) {
+        ['text', 'json', 'arrayBuffer', 'blob'].forEach(function (m) {
+          var f = r[m];
+          if (f) r[m] = function () { return ate(f.apply(r, arguments)); };
+        });
+        return r;
+      });
+    };
+  }
+
   /* ------------------------------------------------------------------ */
   /* 3. URLSearchParams                                                  */
   /* ------------------------------------------------------------------ */

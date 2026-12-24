@@ -22,9 +22,7 @@ O Saimo TV para Samsung exige o Tizen 5.5, ou seja, TVs de 2020 em diante. Numa 
 3. **A navegação com o controle remoto falha** em vários menus: o foco some depois de mudar um
    ajuste, e o VOLTAR em algumas janelas leva para o Início. Estes defeitos também existem no
    app oficial, em qualquer TV, e foram reportados ao Saimo TV
-   ([#9](https://github.com/SaimoTV/Saimo-Site/issues/9),
-   [#10](https://github.com/SaimoTV/Saimo-Site/issues/10) e
-   [#11](https://github.com/SaimoTV/Saimo-Site/issues/11)).
+   em dezembro de 2026.
 4. **A TV só toca um vídeo de cada vez**, então a "Multi tela" não tem como funcionar.
 
 ## O que este projeto faz
@@ -34,9 +32,9 @@ Pega o pacote oficial (`SaimoTV-Samsung.wgt`) e, no seu computador:
 - baixa a versão mínima do Tizen para 3.0;
 - acrescenta uma **camada de compatibilidade** ([`src/polyfills.js`](src/polyfills.js)) que
   emula o que falta no Chromium 47, só quando falta;
-- aplica **12 correções** no `saimo-tv.js` ([lista e explicação](docs/patches.md)): foco que não
-  se perde, setas que preferem a mesma linha, VOLTAR que fecha a janela certa, Multi tela
-  escondida;
+- aplica **34 correções** no `saimo-tv.js` ([lista e explicação](docs/patches.md)): foco que não
+  se perde, setas que preferem a mesma linha, VOLTAR que fecha a janela certa, On
+  Demand que carrega com mais servidores, Multi tela escondida;
 - empacota, assina e instala na TV com o Tizen Studio.
 
 ```

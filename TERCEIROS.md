@@ -12,8 +12,8 @@ O código do app **não** está neste repositório. Aqui só há pequenos trecho
 versão 3.6.1, usados como pontos de referência nas correções (pasta `patches/`), e o texto que
 os substitui.
 
-O código-fonte do app de TV do Saimo TV está em
-[github.com/SaimoTV/Saimo-Site](https://github.com/SaimoTV/Saimo-Site) (pasta `tv-native`),
+O código-fonte do app de TV do Saimo TV esteve publicado (até dezembro de 2026) em
+`github.com/SaimoTV/Saimo-Site` (pasta `tv-native`),
 sob esta licença:
 
 ```

@@ -12,8 +12,8 @@ The app's code is **not** in this repository. The only parts of it here are smal
 `saimo-tv.js` from version 3.6.1, used as anchors for the fixes (the `patches/` folder), and the
 text that replaces them.
 
-The source code of the Saimo TV app for TVs is at
-[github.com/SaimoTV/Saimo-Site](https://github.com/SaimoTV/Saimo-Site) (the `tv-native`
+The source code of the Saimo TV app for TVs was published (until December 2026) at
+`github.com/SaimoTV/Saimo-Site` (the `tv-native`
 folder), under this license:
 
 ```

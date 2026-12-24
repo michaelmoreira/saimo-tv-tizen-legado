@@ -9,31 +9,55 @@ applied by `construir.mjs`. Their ids and titles are in Portuguese; this page ex
 |---|---|---|---|
 | `nav-historico-foco` | base: remembers the last focused items | yes | — |
 | `nav-recuperar` | base: a function that moves the focus back to an item that exists | yes | — |
-| `nav-ok-elemento-removido` | OK did nothing after the screen was redrawn | yes | yes ([#9][i9]) |
-| `nav-foco-apos-ok` | the focus disappeared when OK redrew the screen | yes | yes ([#9][i9]) |
-| `nav-setas-elemento-removido` | arrows sent the focus to the top menu after a redraw | yes | yes ([#9][i9]) |
-| `nav-vigia-foco` | safety net: recovers lost focus after each key | yes | yes ([#9][i9]) |
-| `nav-mesmo-eixo` | arrows jumped diagonally instead of going to the direct neighbor | yes | depends on the screen |
-| `sinopse-camada` | the full synopsis didn't cover the screen (`inset`) | **no** | TVs up to 2022 ([#11][i11]) |
-| `nav-ignorar-com-sinopse` | with the synopsis open, arrows and OK acted on what was behind it | **no** | yes ([#11][i11]) |
-| `voltar-janelas-proprias` | BACK closed the window **and** changed screens | partly | yes ([#10][i10]) |
-| `voltar-caixa-codigo` | BACK in the code or password box went to the home screen | yes | yes ([#10][i10]) |
+| `nav-ok-elemento-removido` | OK did nothing after the screen was redrawn | yes | yes (#9) |
+| `nav-foco-apos-ok` | the focus disappeared when OK redrew the screen | yes | yes (#9) |
+| `nav-setas-elemento-removido` | arrows sent the focus to the top menu after a redraw | yes | yes (#9) |
+| `nav-vigia-foco` | safety net: recovers lost focus after each key | yes | yes (#9) |
+| `nav-mesmo-eixo` | arrows jumped diagonally, or to the top menu, instead of going to the direct neighbor | yes | depends on the screen |
+| `sinopse-camada` | the full synopsis didn't cover the screen (`inset`) | yes | TVs up to 2022 (#11) |
+| `nav-ignorar-com-sinopse` | with the synopsis open, arrows and OK acted on what was behind it | yes | yes (#11) |
+| `voltar-janelas-proprias` | BACK closed the window **and** changed screens | partly | yes (#10) |
+| `voltar-caixa-codigo` | BACK in the code or password box went to the home screen | yes | yes (#10) |
 | `multi-tela-um-decodificador` | Multi tela hidden where it can't work | yes | no (Tizen 2 and 3 only) |
+| `catalogo-404-com-parametro` | some servers reject (404) requests with `?t=…`, so the catalog came back empty; and a silent server kept the screen waiting | yes | yes |
+| `ondemand-mensagem-falha` | On Demand said "no catalog available" when the address didn't open; it now names it and retries every 30 s | computer only | yes |
+| `ondemand-filtro-sem-acervo` | with the catalog down, filtering blamed the chosen filters | **no** | yes |
+| `ondemand-novelinhas` | Novelinhas (short soaps) didn't open with a filter on or without the movie catalog | partly | yes |
+| `ondemand-escolha-escondida` | a slow filter picker opened hidden on another screen and blocked the arrows | computer only | yes |
+| `detalhes-falha-passageira` | a passing failure loading the details lasted until the app was restarted | computer only | yes |
+| `kids-novelinhas-e-addons` | in the Kids profile, Novelinhas and the Origem (source) filter ignored the age limit | **no** | yes |
+| `titulos-numero-e-acento` | titles starting with a digit, symbol or accented letter found no sources | partly | yes |
+| `ficha-sinopse-com-setas` | the synopsis couldn't be reached with the arrows | yes | yes |
+| `ficha-sem-sinopse` | without a synopsis, "Carregando…" (loading) stayed forever | computer only | yes |
+| `ficha-capa-certa` | the detail page showed the previous title's poster | computer only | yes |
+| `ficha-parecidos` | "Títulos Parecidos" (similar titles) only appeared after opening Search | yes | yes |
+| `ator-foco` | on the actor screen, OK acted on the hidden detail page | computer only | yes |
+| `novelinha-erro` | an episode that didn't open left a black screen, with no message | computer only | yes |
+| `voltar-do-filme` | BACK during a movie went to the home screen instead of the detail page | yes | yes |
+| `voltar-da-ficha` | BACK on the detail page did nothing or looped with the actor screen | yes | yes |
+| `voltar-lista-de-fontes` | BACK with the sources list open also left the screen | yes | yes |
+| `player-saida-ao-carregar` | leaving while the source was loading let the movie play behind another screen | yes | yes |
+| `player-fim-do-filme` | at the end of a movie, the app stayed stuck in the player | **no** | yes |
+| `episodio-visto-certo` | with gaps in the list's numbering, the wrong episode was marked as watched | **no** | yes |
+| `menu-relogio` | the clock covered the Settings button | yes | no (only without `gap`) |
+| `conta-centrada` | the Conta Saimo (account) e-mail and password fields were misaligned | computer only | no (only without `gap`) |
 
-"Tested on the TV": the fix was exercised on the 2017 TV ([testing](testing.md)). The synopsis
-and new-version notice fixes were written from code analysis: during the tests it wasn't possible
-to open a movie's detail page (the configured catalog was empty) or the notice (3.6.1 was the
-latest version).
+"Tested on the TV": the fix was exercised on the 2017 TV ([testing](testing.md)). "Computer only"
+means tested in Chromium 47 on a computer, with made-up lists. The ones marked "no" come from code
+analysis. The new-version notice fix (part of `voltar-janelas-proprias`) wasn't tested on the TV
+either.
 
 "Also on newer TVs" comes from analyzing Saimo TV's current code (December 2026): "yes" means the
 cause doesn't depend on the browser. Only the 2017 TV was tested, but the focus and synopsis bugs
 were also reproduced in a current Edge, with `SpatialNav.ts` and the synopsis code from Saimo TV's
-source, unchanged. These cases were reported to Saimo TV on December 17, 2026: [#9][i9] (focus),
-[#10][i10] (BACK) and [#11][i11] (synopsis).
+source, unchanged. These cases were reported to Saimo TV on December 17, 2026: #9 (focus),
+#10 (BACK) and #11 (synopsis).
 
-[i9]: https://github.com/SaimoTV/Saimo-Site/issues/9
-[i10]: https://github.com/SaimoTV/Saimo-Site/issues/10
-[i11]: https://github.com/SaimoTV/Saimo-Site/issues/11
+
+The Saimo TV source repository (`SaimoTV/Saimo-Site`) was no longer public by December 24, 2026,
+and neither are issues #9, #10 and #11 mentioned on this page. The paths under "original code" refer
+to that repository. The official package is still available at
+[saimo-downloads](https://github.com/SaimoTV/saimo-downloads/releases).
 
 ## Navigation: lost focus
 
@@ -58,7 +82,7 @@ stays attached to the old one:
   render: in Ajustes, it saves the same value again, and nothing changes.
 
 Saimo TV's current code still doesn't check whether the focused element is still in the
-document. Reported in [#9][i9].
+document. Reported in #9.
 
 **Fix.**
 
@@ -86,7 +110,7 @@ a weight: a closer diagonal item can still beat the neighbor on the same row (le
 in the same column (up and down).
 
 **Fix.** Items that overlap on the other axis take priority. If there are none, the closest one
-wins, as before.
+wins, as before. Sideways arrows also no longer jump from an item on the screen to the top menu.
 
 This one wasn't reported to Saimo TV: it's a behavior tweak, and the effect depends on the layout
 of each screen.
@@ -97,7 +121,7 @@ of each screen.
 **Original code:** `tv-native/src/screens/FichaScreen.ts` (`abrirSinopseInteira`) and
 `SpatialNav.ts` (`handleKeyDown`).
 
-**Symptom** (not seen on the TV: it wasn't possible to open the synopsis during the tests).
+**Symptom** (seen in a browser, before the fix).
 According to the code, on TVs without `inset` the full synopsis opens without covering the
 screen. In a test on a current Edge, with Saimo TV's source code, the arrows also moved the focus
 on the detail page behind it, and OK didn't close the synopsis: it clicked the synopsis on the
@@ -112,7 +136,7 @@ triggered the button that had the focus behind it.
 - The synopsis handles its own keys, but its listener is registered after the navigation's. As
   both are on `window`, in the capture phase, the navigation gets the key first, in any browser.
 
-Reported in [#11][i11].
+Reported in #11.
 
 **Fix.** The layer gets the `tv-sinopse-aberta` class and `top/right/bottom/left: 0`. While it
 exists, the navigation ignores the keys.
@@ -140,7 +164,7 @@ close the app).
 The windows created together with the screens (the channel options in Ao vivo, the On Demand
 filters and the player's subtitle menu) don't have this problem: their listener is registered
 before the global one, and their `stopImmediatePropagation()` keeps the global one from running.
-Reported in [#10][i10].
+Reported in #10.
 
 **Fix.**
 
@@ -148,6 +172,36 @@ Reported in [#10][i10].
   and lets the window handle the key.
 - `voltar-caixa-codigo`: BACK with the code box open presses its Cancel button; the focus goes
   back to the setting the box was opened from.
+
+## On Demand: empty catalog
+
+**Fixes:** `catalogo-404-com-parametro`, `ondemand-mensagem-falha` and the other `ondemand-…` ones.
+
+**Symptom.** With a valid movie address, On Demand showed "Nenhum catálogo disponível" (no catalog
+available).
+
+**Cause.** The app adds `?t=<time>` to some requests (the rows, the title index and the sources) to
+avoid getting an old copy. Some servers answer 404 to any request with parameters, even though the
+same file exists without them. The app treated that as an empty catalog.
+
+**Fix.** If the answer is 404 and the request had parameters, the app asks for the same file without
+them. This only applies to the addresses set in Ajustes, Listas e fontes (settings, lists and
+sources). If the catalog still doesn't open, the screen names the address and retries every 30
+seconds.
+
+## Movies and series: BACK and the player
+
+**Fixes:** `voltar-do-filme`, `voltar-da-ficha`, `voltar-lista-de-fontes`,
+`player-saida-ao-carregar` and `player-fim-do-filme`.
+
+**Cause.** During a movie, the player handled BACK and opened the detail page, but didn't stop the
+global handler from running next: that one already saw the detail page as the current screen and
+jumped to the home screen. The detail page, in turn, went back to the "previous screen", which could
+be itself or the actor screen. And the player kept opening the source after the user had left.
+
+**Fix.** The player and the sources list consume the key. The detail page remembers the screen it was
+opened from (On Demand, Search, home, Favorites) and goes back there. The player checks that it is
+still on screen before it starts playing.
 
 ## Multi tela
 

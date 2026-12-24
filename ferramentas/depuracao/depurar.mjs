@@ -63,10 +63,10 @@ async function main() {
   let r = '';
   for (let i = 0; i < 6; i++) {
     r = sdb(o, ['connect', o.tv]);
-    if (/connected to/.test(r)) break;
+    if (/connected to|already connected/.test(r)) break;
     await esperar(3000);
   }
-  if (!/connected to/.test(r)) throw new Error(`A TV não respondeu: ${r.trim()}`);
+  if (!/connected to|already connected/.test(r)) throw new Error(`A TV não respondeu: ${r.trim()}`);
   console.log(`Conectado: ${o.tv}`);
 
   // Fecha o app (se estiver aberto) e reabre em modo de depuração.

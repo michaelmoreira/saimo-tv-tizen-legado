@@ -140,7 +140,7 @@ Write-Passo "Conectando na TV ($Tv)"
 $conectado = $false
 for ($i = 1; $i -le 6; $i++) {
   $r = (cmd /c "sdb connect $Tv 2>&1") -join ' '
-  if ($r -match 'connected to') { $conectado = $true; break }
+  if ($r -match 'connected to|already connected') { $conectado = $true; break }
   Start-Sleep -Seconds 3
 }
 if (-not $conectado) {

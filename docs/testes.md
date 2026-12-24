@@ -10,17 +10,40 @@
 | Arquivo | sha256 |
 |---|---|
 | `SaimoTV-Samsung.wgt` oficial | `1796a5c96857207de4003ca8a986f65d4ea86287d1a3f05db03fc3014b5b11db` |
-| `saimo-tv.js` corrigido | `d7031b2662930f3333ac332d09e3db7e2a57875353bb89c2003bee2fc869aef0` |
-| `polyfills.js` | `c1e5c574cdb6ad55ef73cc10ec19c6115d2df9d03790a485193367faf71be759` |
+| `saimo-tv.js` corrigido | `4fba74c1dac1eaed06b564e59d3be8c3fee5162cab0f36e8acd30074c2bbd942` |
+| `polyfills.js` | `dcc86187b3a3d6cb25c0b4dae7dc2b67a6d728392b935bbdb7aa3b52813302f3` |
 
-**Data:** 16 de dezembro de 2026.
+**Datas:** 16 de dezembro (versão 1.0) e 24 de dezembro de 2026 (versão 1.1.0).
 
 **Método:** o app rodando na TV em modo de depuração. As teclas do controle foram enviadas pela
 rede e o resultado conferido na própria página (elemento com foco, janela no topo, estilos
 calculados), com a pausa em exceções ligada. As ferramentas estão em
 [depuracao.md](depuracao.md).
 
-### Resultados
+### Resultados da versão 1.1.0
+
+Data: 24 de dezembro de 2026, na mesma TV e com o mesmo método, com um catálogo de filmes configurado.
+A versão testada é a da tabela de hashes acima.
+
+| Área | O que foi feito | Resultado |
+|---|---|---|
+| Instalação | `instalar.ps1` por cima da 1.0 | instala; ajustes e listas mantidos |
+| Abas | abrir as dez e percorrer com as setas (antes das correções) | sem exceções do app |
+| Ajustes | DIREITA e ESQUERDA num grupo | o foco já não salta para o menu do topo |
+| On Demand | abrir com um servidor que recusa parâmetros | 690 cartões em 29 fileiras; antes, vazio |
+| On Demand | Novelinhas, sem filtro ativo | mostra a lista |
+| Ficha | seta para cima, OK, setas, OK e VOLTAR na sinopse | cobre a tela; o foco por trás não mexe; OK e VOLTAR fecham só a sinopse |
+| Ficha | abrir as Fontes e VOLTAR | fecha só a lista e o foco volta à ficha |
+| Ficha | abrir um ator e VOLTAR duas vezes | ficha e depois On Demand |
+| Ficha | Títulos Parecidos, sem abrir a Busca antes | aparecem |
+| Player | tocar dois filmes e VOLTAR | tocam (2 e 12 segundos até começar, conforme a fonte); VOLTAR abre a ficha |
+| Player | VOLTAR logo depois de Assistir, numa série | nada fica tocando |
+| Título que começa por número | abrir a ficha | acha as fontes |
+| Ao vivo | abrir a aba | o canal toca |
+
+### Resultados da versão 1.0
+
+Estes testes não foram todos repetidos na 1.1.0.
 
 | Área | O que foi feito | Resultado |
 |---|---|---|
@@ -47,33 +70,28 @@ Os ajustes mudados durante os testes foram repostos.
 
 ### O que não foi testado
 
-- **Sinopse inteira** e **aviso de versão nova**: não deu para abrir a ficha de um filme (o
-  catálogo configurado estava vazio) nem o aviso (a 3.6.1 era a versão mais recente). As
-  correções `sinopse-camada`, `nav-ignorar-com-sinopse` e parte da `voltar-janelas-proprias`
-  vêm da análise do código ([patches.md](patches.md)). Depois, os defeitos da sinopse foram
-  reproduzidos num navegador com o código-fonte do Saimo TV
-  ([patches.md](patches.md#sinopse-inteira)); as correções em si continuam sem teste.
-- **Reprodução de filmes e séries** (On Demand), pelo mesmo motivo.
+- **Aviso de versão nova**: a correção do VOLTAR vem da análise do código.
+- **As correções marcadas "não" ou "só no computador"** em [patches.md](patches.md): fim de um filme,
+  episódio visto, perfil Kids e filtros com o acervo fora do ar, entre outras.
+- **Filmes e séries inteiros**: só foram tocados os primeiros segundos.
+- **Sair do app com o botão Home e voltar** durante a reprodução.
 - **Outros modelos** e outros anos de TV.
 - **Uso prolongado** (memória, horas seguidas).
 
 ## Neste repositório
 
-Testado em 17 de dezembro de 2026, sem mexer na TV:
+Testado em 17 e 24 de dezembro de 2026, sem mexer na TV:
 
 | O quê | Como | Resultado |
 |---|---|---|
 | Montagem | `node scripts/construir.mjs` a partir do `.wgt` baixado do GitHub oficial | `build/app` idêntico, arquivo a arquivo, ao app testado na TV |
 | ES5 | `npm run verificar-es5` | `saimo-tv.js` e `polyfills.js` são ES5 válido |
-| Versão não testada | `--versao 3.6.0 --forcar` | 8 de 12 correções aplicadas; as outras puladas com o motivo |
+| Versão não testada | `--versao 3.6.0 --forcar` | 26 de 34 correções aplicadas; as outras puladas com o motivo |
 | Testes automáticos | `npm test` | 22 testes: leitor de ZIP, transformações, regras das correções, montagem de ponta a ponta com um pacote falso, caminhos inseguros |
 | Instalador | `instalar.ps1 -SoEmpacotar` | gera o `.wgt` assinado, com o mesmo conteúdo do instalado na TV; recusa perfil inexistente |
 | Depuração | `avaliar.mjs`, `explorar.mjs` e `auditar.mjs` contra um Chromium local (Edge sem janela) e uma página de teste | teclas, foco, tecla longa, exceções e endereços mascarados funcionam |
 
-**Não testado nesta forma:** o passo de instalação do `instalar.ps1` (durante o
-desenvolvimento, a instalação foi feita com os mesmos comandos do Tizen CLI, mas indicando a TV
-pelo nome em vez do IP), o `depurar.mjs` e as outras ferramentas de depuração contra a TV. São
-versões arrumadas dos scripts usados nos testes acima.
+O `instalar.ps1` e o `depurar.mjs` foram usados contra a TV nos testes da 1.1.0.
 
 ## Lista para testar uma TV ou versão nova
 

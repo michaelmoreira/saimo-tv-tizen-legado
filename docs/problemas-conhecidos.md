@@ -60,6 +60,15 @@ O Saimo TV é um reprodutor: o conteúdo vem das listas que você configura em
 endereço da lista com quem a fornece: se ele não abre, não há o que mostrar. Este projeto não
 inclui nem indica listas.
 
+No On Demand, a mensagem mostra o endereço que não abriu: confira-o letra por letra. Se o endereço
+está certo e a sua versão é anterior à 1.1.0, atualize: o app não carregava o catálogo de servidores
+que recusam pedidos com parâmetros ([patches.md](patches.md#on-demand-catálogo-vazio)).
+
+### A imagem fica parada depois de sair do app e voltar
+
+Pode acontecer se o botão Home da TV for apertado durante um canal ou um filme (visto só no código,
+ainda não na TV). Troque de canal ou abra o título de novo.
+
 ### A Multi tela não aparece
 
 Foi escondida de propósito: esta TV só toca um vídeo de cada vez, e a Multi tela precisa de
@@ -84,8 +93,7 @@ responde, a imagem não aparece. Não é um problema do app nem da TV.
 ### O controle parou de responder num menu
 
 Isto era um defeito do app que as correções resolvem (o foco se perdia quando a tela era
-redesenhada). O defeito também existe no app oficial e foi reportado ao Saimo TV
-([#9](https://github.com/SaimoTV/Saimo-Site/issues/9)). Se ainda acontecer:
+redesenhada). O defeito também existe no app oficial e foi reportado ao Saimo TV. Se ainda acontecer:
 
 1. aperte VOLTAR e entre de novo no menu;
 2. se puder, registre o que aconteceu com as [ferramentas de depuração](depuracao.md) e

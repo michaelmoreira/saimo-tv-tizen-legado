@@ -26,6 +26,7 @@ Chromium 47 é de 2015 e não tem vários recursos que o Saimo TV 3.6.1 usa:
 | `KeyboardEvent.key` | Chrome 51 | `e.key` é `undefined`, e o código que o lê não reconhece a tecla |
 | `forEach` e `[...lista]` em listas do DOM (`NodeList`) | Chrome 51 | erro (`TypeError`): o método não existe e a lista não é iterável |
 | `Object.getOwnPropertyDescriptors` | Chrome 54 | erro (`TypeError`) ao copiar objetos com `{...objeto}` |
+| `AbortController` ligado ao `fetch` | Chrome 66 | o limite de tempo dos pedidos não funciona: um servidor que não responde deixa a tela à espera para sempre |
 | `play()` devolvendo uma Promise | Chrome 50 | `video.play().catch(...)` dá erro, porque `play()` devolve `undefined` |
 
 O próprio app já traz alguns complementos para TVs antigas, em
@@ -75,7 +76,11 @@ nada. A única exceção é a marca `window.__umDecodificador`, ligada pelo `use
 `globalThis`, `Object.getOwnPropertyDescriptors`, `Object.hasOwn`, `Array.prototype.at`,
 `findLast`, `findLastIndex`, `toSorted`, `toReversed`, `toSpliced`, `with`,
 `String.prototype.at`, `matchAll`, `Promise.any`, `structuredClone` (via JSON),
-`crypto.randomUUID` e um `Intl.RelativeTimeFormat` simples em português ("há 5 minutos").
+`crypto.randomUUID` e um `Intl.RelativeTimeFormat` simples em português ("há 5 minutos"),
+e um `Intl.DisplayNames` com os países e línguas mais comuns.
+
+Com o `fetch` ligado ao `AbortController` do app, o limite de tempo volta a funcionar: a espera
+termina, embora o pedido em si não seja cancelado.
 
 Também troca o `Array.prototype.sort` por uma versão **estável** se o motor não for: o V8
 antigo não garante a ordem dos itens que empatam na comparação, e o resultado de uma ordenação
